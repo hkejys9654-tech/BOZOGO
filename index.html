@@ -148,6 +148,10 @@ td.tag{border-color:var(--ln)!important;white-space:nowrap}.me{display:inline-bl
 @keyframes spW2{0%{opacity:0;transform:translateX(220px) rotate(-8deg)}75%{opacity:1;transform:translateX(-10px) rotate(-8deg)}100%{opacity:1;transform:rotate(-8deg)}}
 @keyframes spSl{0%{opacity:0;transform:translateX(120px)}50%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-30px)}}@keyframes spW3{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 @keyframes spCur{to{transform:translateY(-100%)}}
+/* 첫 화면 한 화면에 */
+#home .hero{padding:4px 2px 12px}#home .hero .hi{margin-bottom:8px}#home .logo{margin-bottom:6px}#home .hero .sub{font-size:15px}
+#home .card label{margin:10px 0 5px}#home .card label:first-child{margin-top:0}#home .card input,#home .card select{padding:11px 12px}
+#home #qs{margin-bottom:8px!important}#home #pk{gap:8px}#fr{grid-template-columns:1.45fr 1fr!important;gap:8px}#home .go{margin-top:14px;padding:15px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -157,14 +161,14 @@ td.tag{border-color:var(--ln)!important;white-space:nowrap}.me{display:inline-bl
 <main>
 <nav class='tabs'><button class='tab on' id='t1'><span>🧾</span>보조금 체크</button><button class='tab' id='t2'><span>👩‍🏫</span>호봉별 인건비</button><button class='tab' id='t3'><span>🗓️</span>월별 정산</button><button class='tab' id='t4'><span>📚</span>기준·사례</button><button class='tab' id='t5' hidden><span>🛠️</span>관리자</button></nav>
 <section id="home">
-<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">🚦 지역아동센터 보조금 신호등</p><div class="logo"><h1 aria-label="보조GO">보조<span class="gost">GO!</span><svg class="spk" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="var(--pri)" stroke-width="3" stroke-linecap="round"><path d="M5 12L4 3"></path><path d="M10 15L17 8"></path><path d="M12 21L21 19"></path></svg></h1><span class="tl" aria-hidden="true"><i></i><i></i><i></i></span></div><p class="sub">항목을 고르거나 검색하면 신호를 켜 드려요. 초록불이면 GO! 지침과 법령 근거까지 함께 알려드려요.</p></div>
+<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">🚦 지역아동센터 보조금 신호등</p><div class="logo"><h1 aria-label="보조GO">보조<span class="gost">GO!</span><svg class="spk" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="var(--pri)" stroke-width="3" stroke-linecap="round"><path d="M5 12L4 3"></path><path d="M10 15L17 8"></path><path d="M12 21L21 19"></path></svg></h1><span class="tl" aria-hidden="true"><i></i><i></i><i></i></span></div><p class="sub">고르거나 검색하면 신호를 켜 드려요. 초록불이면 GO!</p></div>
 <div class="card">
 <label for="cat">무엇을 사거나 지급하시나요?</label>
 <input id="qs" type="search" aria-label="검색어" placeholder="🔍 검색어 (예: 에어컨 수리, 토너, 강사비)" style="margin-bottom:10px">
 <div class="row" id="pk"><div><select id="cat" aria-label="분야"></select></div><div><select id="itm" aria-label="항목"></select></div></div>
-<p class="small" id="qhint" style="margin:6px 2px 0">분야·항목을 고르거나 검색어로 찾아 보세요. 목록에 없으면 검색어만 적고 확인하면 돼요.</p>
+<p class="small" id="qhint" hidden style="margin:6px 2px 0">분야·항목을 고르거나 검색어로 찾아 보세요. 목록에 없으면 검색어만 적고 확인하면 돼요.</p>
 <div class="chips" id="rcn" hidden></div>
-<div class="row">
+<div class="row" id="fr">
 <div><label for="fund">보조사업명</label>
 <select id="fund"></select><p class="small" id="fmsg" style="color:var(--no);margin:6px 2px 0"></p></div>
 <div><label for="amt">금액(원, 선택)</label><input id="amt" type="number" inputmode="numeric" placeholder="예) 300000"></div>
@@ -329,7 +333,7 @@ function fillItm(){const t=qs.value.trim(),prev=is.value;CAND=cands();
  const head=!t&&!CAT[cs.value]?'분야를 고르거나 검색해 주세요':t&&!CAND.length?'일치하는 항목 없음':(t?'검색 결과 '+CAND.length+'개 · 골라 주세요':'항목을 골라 주세요');
  let body='';if(t&&!CAT[cs.value]){CAT.forEach(c=>{const g=CAND.filter(n=>RCAT[n]===c[0]);if(g.length)body+='<optgroup label="'+esc(c[0])+'">'+g.map(op).join('')+'</optgroup>'})}else body=CAND.map(op).join('');
  is.innerHTML='<option value="" selected disabled>'+head+'</option>'+body;is.disabled=!CAND.length;if(CAND.includes(prev))is.value=prev;
- $('qhint').textContent=t&&!CAND.length&&CALL?'고른 분야에는 없고 다른 분야에 '+CALL+'개 있어요. 분야를 ‘전체 분야’로 바꿔 보세요.':t&&!CAND.length?'목록에 없는 지출이에요. 이대로 확인하면 담당자 문의 안내가 나와요.':'분야·항목을 고르거나 검색어로 찾아 보세요. 목록에 없으면 검색어만 적고 확인하면 돼요.'}
+ $('qhint').hidden=!(t&&!CAND.length);$('qhint').textContent=t&&!CAND.length&&CALL?'고른 분야에는 없고 다른 분야에 '+CALL+'개 있어요. 분야를 ‘전체 분야’로 바꿔 보세요.':t&&!CAND.length?'목록에 없는 지출이에요. 이대로 확인하면 담당자 문의 안내가 나와요.':'분야·항목을 고르거나 검색어로 찾아 보세요. 목록에 없으면 검색어만 적고 확인하면 돼요.'}
 cs.onchange=fillItm;qs.oninput=fillItm;fillItm();
 function pick(n){if(!RCAT[n])return false;qs.value='';cs.value=CAT.findIndex(x=>x[0]===RCAT[n]);fillItm();is.value=n;return true}
 
