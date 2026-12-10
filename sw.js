@@ -1,5 +1,5 @@
 /* 보조GO 오프라인 캐시. 앱을 고치면 VERSION 숫자를 하나 올려 주세요. */
-const VERSION = 'bojogo-v3';
+const VERSION = 'bojogo-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
