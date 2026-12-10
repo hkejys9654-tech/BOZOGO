@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F5F9">
+<meta name="description" content="지역아동센터 보조금, 써도 되는지 신호등으로 바로 확인">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="보조GO">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>보조GO · 지역아동센터 보조금 신호등</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1d2330;--sub:#5b6577;--ln:#dde1e8;--pri:#1f5fbf;--ok:#17803d;--okb:#e6f5ec;--no:#c62828;--nob:#fdeaea;--ck:#a15c00;--ckb:#fff3dc;--uk:#555;--ukb:#eceef2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151b;--card:#1b2029;--tx:#eef1f6;--sub:#a3adbf;--ln:#323a48;--pri:#6aa3ff;--ok:#5fd18a;--okb:#14301f;--no:#ff8a8a;--nob:#3a1a1a;--ck:#ffc263;--ckb:#3a2c10;--uk:#c3c9d4;--ukb:#262c37}}
+html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:23px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 8px}
+.sub{color:var(--sub);font-size:15px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin:0 0 14px}
+label{display:block;font-weight:700;margin:12px 0 6px}
+textarea,select,input{width:100%;font:inherit;padding:12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx)}
+textarea{min-height:84px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer}
+.go{width:100%;margin-top:16px;padding:16px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-weight:700;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{padding:8px 12px;border:1px solid var(--ln);border-radius:999px;background:var(--card);color:var(--tx);font-size:15px}
+.ban{border-radius:14px;padding:18px;margin:0 0 14px;border:2px solid}
+.ban b{font-size:24px;display:block}
+.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}.no{background:var(--nob);border-color:var(--no);color:var(--no)}.chk{background:var(--ckb);border-color:var(--ck);color:var(--ck)}.uk{background:var(--ukb);border-color:var(--uk);color:var(--uk)}
+.ban p{margin:6px 0 0;color:var(--tx);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+.tag{font-weight:700;white-space:nowrap}.tag.ok{color:var(--ok);background:none}.tag.no{color:var(--no);background:none}.tag.chk{color:var(--ck);background:none}
+.cite{font-size:15px;border-left:4px solid var(--pri);padding:4px 10px;margin:8px 0}.cite b{display:block;color:var(--pri)}
+ul.cl{list-style:none;padding:0;margin:0}ul.cl li{padding:6px 0}ul.cl input{width:auto;margin-right:8px;transform:scale(1.3)}
+.small{font-size:14px;color:var(--sub)}
+.back{background:none;border:0;color:var(--pri);font-size:16px;padding:6px 0;margin-bottom:6px}
+details summary{cursor:pointer;font-weight:700;padding:4px 0}
+.disc{border:1px dashed var(--ln);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--sub);margin-top:14px}
+.tabs{display:flex;gap:8px;margin:0 0 12px}.tab{flex:1;padding:12px;border:1px solid var(--ln);border-radius:12px;background:var(--card);color:var(--tx);font-weight:700}.tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}ul.nt{padding-left:20px;margin:6px 0;font-size:15px}ul.nt li{margin:4px 0}
+:root{--bg:#F2F8F5;--card:#fff;--tx:#1E2D29;--sub:#587068;--ln:#D8E8E2;--pri:#12766B;--onpri:#fff;--hero:#12766B;--sun:#FFD166;--ok:#17814A;--okb:#E3F6EA;--no:#D13F37;--nob:#FDE8E6;--ck:#A8620A;--ckb:#FFF0C9;--uk:#5A666E;--ukb:#E8EDF0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1917;--card:#172421;--tx:#EAF4F0;--sub:#9DB4AC;--ln:#2A3E39;--pri:#5FD3C3;--onpri:#08201C;--hero:#0F4F48;--sun:#F2C14E;--ok:#6EDC9A;--okb:#12301F;--no:#FF9189;--nob:#3A1B19;--ck:#FFC766;--ckb:#3A2C0E;--uk:#B9C6C1;--ukb:#22302D}}
+body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.65}
+h1,h2,.ban b,.go{font-family:"Gowun Dodum","Noto Sans KR","Malgun Gothic",sans-serif}
+h1{font-size:26px}h2{font-size:20px;margin:0 0 10px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hero{position:relative;overflow:hidden;background:var(--hero);color:#fff;border-radius:28px;padding:26px 22px 58px}
+.hero>*:not(.bubble){position:relative;z-index:1}
+.hero h1{font-size:31px;line-height:1.3;margin:6px 0 10px;color:#fff}
+.hero .hi{margin:0;font-size:16px;opacity:.92}
+.hero .sub{color:#E3F5F0;margin:0;font-size:15px}
+.bubble{position:absolute;border-radius:50%;z-index:0}.b1{width:132px;height:132px;right:-34px;top:-38px;background:var(--sun)}.b2{width:72px;height:72px;right:64px;top:70px;background:rgba(255,255,255,.16)}
+.hero+.card{margin-top:-30px;position:relative;z-index:2}
+.card{border:0;border-radius:22px;padding:18px;box-shadow:0 1px 2px rgba(18,70,60,.08),0 10px 26px -14px rgba(18,70,60,.28)}
+textarea,select,input{border:1.5px solid var(--ln);border-radius:14px;background:var(--bg)}
+textarea:focus,select:focus,input:focus{border-color:var(--pri);outline:none}
+.chip{border:1.5px solid var(--ln);padding:9px 14px;border-radius:999px;color:var(--tx)}
+.go{border-radius:18px;font-size:21px;background:var(--pri);color:var(--onpri);box-shadow:0 5px 0 color-mix(in srgb,var(--pri) 62%,#000)}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--pri) 62%,#000)}
+.tabs{background:var(--ln);padding:4px;border-radius:999px;gap:4px}
+.tab,.tab.on{border:0;border-radius:999px;background:transparent;color:var(--sub);padding:11px}
+.tab.on{background:var(--card);color:var(--pri);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.ban{border-width:0;border-radius:24px;padding:22px;animation:pop .35s ease-out}
+.ban b{font-size:29px;line-height:1.25}
+.ban p{font-size:16px;margin-top:8px}
+@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.ban{animation:none}}
+.cite{border-left-width:5px;border-radius:0 12px 12px 0;background:var(--bg);padding:8px 12px}
+.disc{border:0;border-radius:16px;background:var(--card);padding:12px 14px}
+.back{font-weight:700}
+:root{--bg:#F3F5F9;--card:#fff;--tx:#111827;--sub:#667085;--ln:#E6E9F0;--pri:#3563FF;--onpri:#fff;--sun:#D9F76A;--ok:#0F9D58;--okb:#E3F7EC;--no:#E5484D;--nob:#FEE9EA;--ck:#C77700;--ckb:#FFF1D1;--uk:#667085;--ukb:#ECEEF3}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0E14;--card:#151A23;--tx:#F2F4F8;--sub:#98A2B3;--ln:#262D3A;--pri:#7C97FF;--onpri:#0B0E14;--sun:#C6E85A;--ok:#4ADE80;--okb:#10281A;--no:#FF7A80;--nob:#33171A;--ck:#FFC24D;--ckb:#33270C;--uk:#98A2B3;--ukb:#1E2430}}
+main{overflow-x:clip;padding-bottom:112px}
+h1,h2,.ban b,.go{font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-weight:900;letter-spacing:-.03em}
+h2{font-size:19px}
+.hero{isolation:isolate;overflow:visible;background:none;color:var(--tx);border-radius:0;padding:14px 2px 18px}
+.hero .hi{display:inline-block;background:var(--card);color:var(--pri);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;margin:0 0 12px;opacity:1;box-shadow:0 1px 2px rgba(17,24,39,.08)}
+.hero h1{font-size:40px;line-height:1.15;color:var(--tx);margin:0 0 10px}
+.hero .sub{color:var(--sub);font-size:16px}
+.bubble{filter:blur(48px);z-index:-1}
+.b1{width:230px;height:230px;right:-70px;top:-50px;background:var(--pri);opacity:.38}
+.b2{width:190px;height:190px;right:70px;top:80px;background:var(--sun);opacity:.7}
+.hero+.card{margin-top:0;background:color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--card) 60%,var(--ln));border-radius:28px;padding:20px}
+.card{border-radius:26px;box-shadow:0 12px 32px -18px rgba(17,24,39,.28)}
+textarea,select,input{border:0;border-radius:18px;background:color-mix(in srgb,var(--bg) 92%,var(--ln));font-size:17px}
+textarea:focus,select:focus,input:focus{box-shadow:0 0 0 2.5px var(--pri)}
+#ex{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}
+#ex::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:var(--card);box-shadow:0 1px 3px rgba(17,24,39,.12);font-weight:500}
+.go{border-radius:999px;font-size:20px;padding:17px;box-shadow:0 12px 26px -10px color-mix(in srgb,var(--pri) 80%,transparent)}
+.go:active{transform:scale(.98);box-shadow:none}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(92%,400px);z-index:20;margin:0;padding:6px;gap:6px;background:color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 14px 34px -10px rgba(17,24,39,.4)}
+.tab{font-weight:700}
+.tab.on{background:var(--pri);color:var(--onpri);box-shadow:none}
+.ban{position:relative;padding:24px 118px 24px 22px;overflow:hidden}
+.ban b{font-size:27px}
+.ban::after{position:absolute;right:18px;top:50%;margin-top:-46px;width:92px;height:92px;border:4px double currentColor;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:24px;letter-spacing:-.02em;transform:rotate(-10deg);opacity:.92;animation:stamp .5s cubic-bezier(.2,.9,.3,1.2)}
+.ban.ok::after{content:"가능"}.ban.no::after{content:"불가"}.ban.chk::after{content:"확인"}.ban.uk::after{content:"문의"}
+.ban.plain{padding:22px}.ban.plain::after{display:none}
+@keyframes stamp{0%{transform:rotate(-10deg) scale(1.9);opacity:0}65%{opacity:1}100%{transform:rotate(-10deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.ban::after{animation:none}}
+.pbox{margin-top:16px;padding-top:16px;border-top:1.5px dashed var(--ln)}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;margin:0;border-radius:999px;background:var(--card);border:2px solid var(--pri);color:var(--pri);font-weight:700;cursor:pointer}
+.pr{margin-top:12px;background:var(--bg);border-radius:18px;padding:14px}
+.disc{border-left:5px solid var(--sun);line-height:1.65}.disc b{display:block;color:var(--tx);font-size:15px;margin-bottom:3px}
+.tabs{width:min(95%,470px)}.tab,.tab.on{font-size:14px;padding:11px 2px}
+.sc{flex:1 1 130px;border-radius:16px;padding:12px 14px}.sc b{display:block;font-size:22px;font-weight:900}.sc span{font-size:13px}
+#stb td,#stb th{font-size:14px;padding:8px 6px}#stb tr[data-i]{cursor:pointer}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tab,.tab.on{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;line-height:1.25;padding:8px 2px}.tab span{font-size:20px;line-height:1}
+main{padding-bottom:132px}
+.seg{display:flex;background:var(--ln);padding:4px;border-radius:999px;gap:4px;margin:0 0 14px}.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:11px 4px;font-weight:700;color:var(--sub)}.seg button.on{background:var(--card);color:var(--pri);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.case{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg);border:0;border-radius:18px;padding:13px;margin:0 0 10px;color:var(--tx);font:inherit;cursor:pointer}
+.cv{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px}
+.chip.sel{background:var(--pri);color:var(--onpri)}
+.bar{height:12px;border-radius:999px;background:var(--ln);overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:var(--pri);border-radius:999px}
+#gt input{padding:9px 8px;border-radius:10px;font-size:15px;min-width:92px}
+.logo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}.logo h1{display:flex;align-items:center;gap:10px;margin:0}
+.gost{display:inline-block;transform:rotate(-7deg);background:var(--ok);color:var(--onpri);font-size:.8em;letter-spacing:0;padding:2px 14px 5px;border-radius:16px;box-shadow:0 5px 0 color-mix(in srgb,var(--ok) 72%,#000),0 14px 22px -8px color-mix(in srgb,var(--ok) 60%,transparent);animation:gopop .55s cubic-bezier(.2,.9,.3,1.3)}
+.spk{align-self:flex-start;flex:none}.tl{flex:none;display:inline-flex;gap:5px;padding:7px 9px;border-radius:999px;background:#111827;box-shadow:0 6px 14px -6px rgba(17,24,39,.5)}
+.tl i{width:12px;height:12px;border-radius:50%}.tl i:nth-child(1){background:#E5484D;opacity:.3}.tl i:nth-child(2){background:#C77700;opacity:.3}.tl i:nth-child(3){background:#4ADE80;box-shadow:0 0 10px 2px rgba(74,222,128,.8)}
+@keyframes gopop{0%{transform:rotate(-7deg) scale(1.7);opacity:0}70%{opacity:1}100%{transform:rotate(-7deg) scale(1)}}@media(prefers-reduced-motion:reduce){.gost{animation:none}}
+/* 핸드폰 화면 폭으로 고정 (PC에서도 폰처럼 가운데) */
+main{max-width:480px;padding-left:16px;padding-right:16px}.tabs{width:min(94%,456px)}.disc{max-width:480px;margin-left:auto;margin-right:auto}
+.row{grid-template-columns:1fr}
+html{-webkit-text-size-adjust:100%}input,select,textarea{font-size:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<nav class='tabs'><button class='tab on' id='t1'><span>🧾</span>보조금 체크</button><button class='tab' id='t2'><span>👩‍🏫</span>호봉별 인건비</button><button class='tab' id='t3'><span>🗓️</span>월별 정산</button><button class='tab' id='t4'><span>📚</span>기준·사례</button><button class='tab' id='t5' hidden><span>🛠️</span>관리자</button></nav>
+<section id="home">
+<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">🚦 지역아동센터 보조금 신호등</p><div class="logo"><h1 aria-label="보조GO">보조<span class="gost">GO!</span><svg class="spk" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="var(--pri)" stroke-width="3" stroke-linecap="round"><path d="M5 12L4 3"></path><path d="M10 15L17 8"></path><path d="M12 21L21 19"></path></svg></h1><span class="tl" aria-hidden="true"><i></i><i></i><i></i></span></div><p class="sub">항목을 고르거나 검색하면 신호를 켜 드려요. 초록불이면 GO! 지침과 법령 근거까지 함께 알려드려요.</p></div>
+<div class="card">
+<label for="cat">무엇을 사거나 지급하시나요?</label>
+<input id="qs" type="search" aria-label="검색어" placeholder="🔍 검색어 (예: 에어컨 수리, 토너, 강사비)" style="margin-bottom:10px">
+<div class="row" id="pk"><div><select id="cat" aria-label="분야"></select></div><div><select id="itm" aria-label="항목"></select></div></div>
+<p class="small" id="qhint" style="margin:6px 2px 0">분야·항목을 고르거나 검색어로 찾아 보세요. 목록에 없으면 검색어만 적고 확인하면 돼요.</p>
+<div class="chips" id="rcn" hidden></div>
+<div class="row">
+<div><label for="fund">보조사업명</label>
+<select id="fund"></select><p class="small" id="fmsg" style="color:var(--no);margin:6px 2px 0"></p></div>
+<div><label for="amt">금액(원, 선택)</label><input id="amt" type="number" inputmode="numeric" placeholder="예) 300000"></div>
+</div>
+<button class="go" id="go">확인해 볼게요</button>
+<div class="pbox" id="pbox" hidden><label class="pbtn" for="pic">📷 영수증·물품 사진으로 확인<input id="pic" type="file" accept="image/*" hidden></label><p class="small" style="margin:8px 4px 0">영수증이나 살 물건 사진을 올리면 항목을 읽어서 같은 기준으로 확인해요. 카드번호·주민번호는 가리고 찍어 주세요. 이 앱에는 사진이 저장되지 않고, 읽을 때만 Claude에 전달돼요. 처음 쓸 때 Claude 사용 허용 창이 떠요.</p><div id="pres"></div></div>
+</div>
+<div class='card' id='lgc' hidden><h2>📨 개선에 도움 주실래요?</h2><p class='small' style='margin:0 0 10px'>확인한 지출 내용·보조사업명·금액·판정 결과·이용 시각을 관리자에게 전달해 규칙을 더 정확하게 고치는 데 써요. 이름은 전달되지 않고, 사진·엑셀·PDF 파일 내용과 호봉·급여 입력값은 전달하지 않아요. 언제든 ‘기준·사례’ 탭에서 끌 수 있어요.</p><div class='chips'><button class='chip sel' id='lgy'>동의하고 도울게요</button><button class='chip' id='lgn'>괜찮아요</button></div></div>
+<details class="card"><summary>확인 기준 자료</summary>
+<p class="small">① 2026년 지역아동센터 지원사업 안내 ② 사회복지법인 및 사회복지시설 재무·회계 규칙 ③ 사회복지사업법 ④ 아동복지법 ⑤ 2027년 지방자치단체 예산편성 운영기준(지방비 판단 보조) ⑥ 광주광역시 2026년 지역아동센터 종사자 호봉제 운영지침(안)(호봉별 인건비·시비 추가지원). 자료에서 확인되지 않는 내용은 “지침에서 확인되지 않음”으로 안내합니다.</p></details>
+</section>
+
+<section id="res" hidden>
+<button class="back" id="back">← 다시 입력하기</button>
+<div id="out"></div>
+</section>
+<section id='pay' hidden>
+<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">👋 호봉별 인건비 계산</p><h1>내 급여,<br>얼마나 나올까요?</h1><p class="sub">생년월일·입사일·직위만 넣으면 호봉부터 월 실수령액, 퇴직금까지 추산해요. 광주 호봉제 운영지침(안) 기준의 추정치입니다.</p></div>
+<div class='card'>
+<div class='row'><div><label for='ptype'>직위</label><select id='ptype'><option value='s'>생활복지사</option><option value='j'>시설장</option></select></div>
+<div><label for='phb'>호봉 (자동 산출)</label><select id='phb'></select></div></div>
+<div class='row'><div><label for='bd'>생년월일</label><input id='bd' type='date'></div><div><label for='jd'>입사일</label><input id='jd' type='date'></div></div>
+<div class='row'><div><label for='pm'>급여 기준월</label><input id='pm' type='month'></div><div><label for='dep'>부양가족 수(본인 포함)</label><input id='dep' type='number' min='1' max='10' value='1'></div></div>
+<p class='small' id='hbmsg'>생년월일과 입사일을 넣으면 호봉이 자동으로 정해져요. 호봉은 직접 고를 수도 있어요.</p>
+<details><summary>이전 경력이 있다면 (호봉에 합산)</summary>
+<div class='row'><div><label for='c1y'>사회복지시설 경력(100%) 년</label><input id='c1y' type='number' min='0' placeholder='0'></div><div><label for='c1m'>개월</label><input id='c1m' type='number' min='0' max='11' placeholder='0'></div></div>
+<div class='row'><div><label for='c2y'>유사경력(80%) 년</label><input id='c2y' type='number' min='0' placeholder='0'></div><div><label for='c2m'>개월</label><input id='c2m' type='number' min='0' max='11' placeholder='0'></div></div></details>
+<div class='row'><div><label for='kid'>자녀 수(만 8~20세)</label><input id='kid' type='number' min='0' max='10' value='0'></div><div><label for='san'>산재보험료율(%)</label><input id='san' type='number' step='0.001' value='0.862'></div></div>
+<label style='display:flex;gap:8px;align-items:center;font-weight:400'><input id='rep' type='checkbox' style='width:auto'> 대표자(설치·운영자) 겸 시설장 (시설장만 해당)</label>
+<label for='pre'>호봉제 도입 전 월 보수액(원, 선택 · 보전수당 계산용)</label><input id='pre' type='number' inputmode='numeric' placeholder='예) 3000000'>
+<details><summary>급여명세서 값으로 보정 (선택)</summary><div class='row'><div><label for='xtax'>소득세(원)</label><input id='xtax' type='number' inputmode='numeric' placeholder='간이세액표·명세서 값'></div><div><label for='xins'>근로자 4대보험 합계(원)</label><input id='xins' type='number' inputmode='numeric' placeholder='명세서 합계'></div></div><p class='small'>입력하면 추정 대신 이 값으로 실수령액을 계산해요. 지방소득세는 소득세의 10%예요.</p></details>
+<button class='go' id='pgo'>급여 계산하기</button></div>
+<div id='pout'></div>
+<details class='card'><summary>호봉 기준표 전체 보기</summary><div style='overflow-x:auto' id='hbt'></div></details>
+<details class='card'><summary>호봉제 적용 제외 대상 (붙임 2)</summary><ul class='nt'><li>공개 모집을 거치지 않은 종사자</li><li>이용아동수(현원) 10인 미만 시설(지원사업 안내에 따라 조건 완화 가능)</li><li>종사자 배치기준을 채우지 못한 경우의 해당 인원</li><li>지급 상한 연령 초과: 시설장 65세, 생활복지사 60세(상한기준일 6월 30일·12월 31일)</li><li>운영비·인건비 지원 특례 적용 2년 이내 행정처분을 받은 시설</li><li>보조금 중지·지급제한 명령을 받은 시설, 평가 컨설팅 미참여 등 감액·중지 시설</li><li>그 밖에 인건비 보조금 지급이 제한되는 경우</li></ul><p class='small'>제외 시 복지부 인건비 지원단가를 지급하며, 임금보전 대상 종사자도 보전 없이 복지부 단가를 지급합니다(p.10~11). 붙임 2는 2025년 사업안내 기준이라 2026년 지침 확인이 필요합니다.</p></details>
+<details class='card'><summary>호봉제 유의사항</summary><ul class='nt'><li>적용 대상: 국비 지원 센터의 정규직 법정종사자(1일 8시간 이상 근무)(p.3)</li><li>호봉: 근무 1년에 1호봉. 호봉 획정·승급은 매월 1일까지 희망이음으로 자치구에 보고(p.4)</li><li>정기승급은 매월 1일자. 징계(정직 18개월·감봉 12개월·견책 6개월)·직위해제·휴직 중에는 승급 제한(p.5)</li><li>경력: 사회복지시설 100%, 유사경력 80%, 경력증명서로 증빙. 지역아동센터 경력은 2005.1.1.부터(p.6~7, 붙임4)</li><li>사회보험료는 과세 발생 금액만 지원하고 과지급분은 회계연도 말 반납(p.5)</li><li>퇴직급여: 1일 평균임금×30일×(재직일수/365). 대표자 겸 시설장 등은 보조금 지급 제외(p.6)</li><li>중도 입·퇴사는 일할계산. 신규 채용은 기존 종사자 임금 범위 내이며 보전수당 미지급(p.7~8)</li><li>추가 인건비 사업비는 타 용도·임의 수당 집행 불가, 집행잔액 반납(p.8)</li><li>이 지침은 ‘안’이며, 기준표 하단 주석(시설장 6호봉 이하 고정급)과 표(시설장 6호봉 2,705,300원)가 다르게 적혀 있어 자치구 확인이 필요합니다.</li></ul></details>
+</section>
+<section id='set' hidden>
+<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">👋 월별 정산 점검</p><h1>이번 달 집행,<br>제대로 썼는지 볼까요?</h1><p class="sub">영수증 사진, 엑셀, PDF를 올리면 지출을 한 건씩 보조금 규정에 맞는지 점검해요.</p></div>
+<div class='seg'><button class='on' id='sg1'>📎 증빙 점검</button><button id='sg2'>📊 집행 현황</button></div>
+<div id='sv1'>
+<div class='card'>
+<div class='row'><div><label for='smo'>정산 월</label><input id='smo' type='month'></div><div><label for='sfund'>보조사업명</label><select id='sfund'></select></div></div>
+<p class='small' id='smsg' style='color:var(--no);margin:6px 2px 0'></p>
+<label for='stot'>정산보고서의 월 집행 총액(원, 선택)</label><input id='stot' type='number' inputmode='numeric' placeholder='예) 2500000'>
+<div class='pbox' style='border:0;padding-top:12px;margin-top:4px'><label class='pbtn' for='sfile'>📎 영수증 사진·엑셀·PDF 올리기<input id='sfile' type='file' multiple accept='image/*,.xlsx,.xls,.csv,.pdf' hidden></label><div class='chips' id='sfl' style='margin-top:10px'></div><p class='small' style='margin:6px 4px 0'>최대 10개까지 올릴 수 있어요. 엑셀은 앞 240줄, PDF는 앞 12쪽까지 읽어요. 스캔본 PDF는 사진으로 올려 주세요. 카드번호·주민번호는 가리고 올려 주세요. 파일은 이 앱에 저장되지 않고 읽을 때만 Claude에 전달돼요.</p></div>
+<button class='go' id='sgo' disabled>정산 점검하기</button>
+</div>
+<div id='sout'></div>
+</div>
+<div id='sv2' hidden>
+<div class='card'>
+<div class='row'><div><label for='gf'>보조사업명</label><select id='gf'></select></div><div><label for='gy'>연도</label><select id='gy'></select></div></div>
+<label for='gb'>연간 교부예산(원)</label><input id='gb' type='number' inputmode='numeric' placeholder='예) 10000000'>
+<div id='gs' style='margin-top:12px'></div>
+</div>
+<div class='card'><h2>🗓️ 월별 교부·집행</h2><div style='overflow-x:auto'><table id='gt'></table></div>
+<div class='chips' style='margin-top:12px'><button class='chip' id='gcp'>📋 표 복사 (엑셀에 붙여넣기)</button><button class='chip' id='grs'>🗑 이 사업 초기화</button></div>
+<p class='small'>입력값은 이 기기의 브라우저에만 저장돼요. 다른 기기와 공유되지 않고 희망이음·e나라도움과도 연동되지 않는 개인 관리용이에요. 증빙 점검 결과의 “집행 현황에 반영” 버튼으로 월 집행액을 채울 수도 있어요.</p></div>
+</div>
+</section>
+<section id='kb' hidden>
+<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">👋 기준·사례</p><h1>헷갈릴 땐<br>사례부터 볼까요?</h1><p class="sub">자주 묻는 지출 유형을 한눈에 보고, 눌러서 근거까지 확인하세요.</p></div>
+<div class='card'><input id='kq' type='search' placeholder='예) 강사비, 유류비, 월세'><div class='chips' id='kf' style='margin-top:10px'></div><div id='kbl' style='margin-top:12px'></div><p class='small' style='margin:0'>국고보조금 기준(가장 엄격)으로 표시돼요. 보조사업과 재원에 따라 달라질 수 있어 자세히 보기에서 확인하세요.</p></div>
+<div class='card'><h2>📌 공통 교부조건</h2><ul class='nt'><li>보조금은 교부 목적 외 다른 용도로 사용할 수 없어요.</li><li>사업내용이나 경비 배분을 바꾸려면 원칙적으로 사전 승인이 필요해요.</li><li>전용 계좌·전용카드를 쓰고 지출결의서와 증빙서류를 갖춰야 해요.</li><li>사업 완료 후 실적보고서와 정산서를 제출하고 집행잔액과 이자를 반납해요.</li><li>보조금으로 취득한 중요재산은 승인 없이 처분·양도·담보 제공을 할 수 없어요.</li></ul><p class='small'>제공된 2026년 인건비지원 교부결정서의 공통 조건을 요약한 내용이에요. 원문과 해당 연도 교부조건을 함께 확인하세요.</p></div>
+<div class='card' id='lgs' hidden><h2>📨 입력 내용 전달</h2><p class='small' id='lgt' style='margin:0 0 10px'></p><button class='chip' id='lgb'></button></div>
+<div class='card'><h2>🧭 회계 기본 원칙</h2><ul class='nt'><li>보조금 지출은 보조금 결제 전용카드나 전용계좌로 해요. (재무회계규칙 제29조①)</li><li>상용·소액 경비는 현금으로 쓸 수 있지만 보관 현금은 100만원 이하예요. (제29조②)</li><li>예산은 세출예산이 정한 목적 외에 쓸 수 없어요. (제15조)</li><li>관·항·목 간 전용은 절차가 필요하고, 결산 때 과목 전용조서를 붙여요. (제16조)</li><li>후원금은 후원자가 지정한 용도 외에 쓸 수 없고, 수입·지출은 후원금전용계좌로 해요. (제41조의4·제41조의7)</li><li>1회계연도의 출납은 회계연도 말까지 끝내야 해요. (제5조)</li><li>현금출납부·총계정원장·재산대장·비품관리대장을 갖춰요. (제24조)</li><li>물품은 연 1회 재물조사를 해요. (제40조의2)</li></ul></div>
+</section>
+<section id='adm' hidden>
+<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">🛠️ 관리자</p><h1>사용자 입력,<br>한눈에 확인해요</h1><p class="sub">“개선에 도움 주기”에 동의한 사용자의 확인 기록만 모여요. 이름·사진·파일·급여 정보는 수집하지 않아요.</p></div>
+<div class='card'><div class='chips' id='adp'><button class='chip sel' data-p='0'>전체</button><button class='chip' data-p='7'>최근 7일</button><button class='chip' data-p='30'>최근 30일</button></div>
+<input id='adq' type='search' placeholder='입력·사업명·분류 검색' style='margin-top:10px'><div class='chips' id='adfl' style='margin-top:10px'><button class='chip sel' data-f=''>전체</button><button class='chip' data-f='x'>🔴</button><button class='chip' data-f='c'>🟡</button><button class='chip' data-f='u'>⚪</button><button class='chip' data-f='o'>🟢</button></div>
+<div class='chips' style='margin-top:10px'><button class='chip' id='adall'>📋 로그 복사 (엑셀)</button><button class='chip' id='adx' hidden>🗑 모든 기록 삭제</button></div></div>
+<div id='adc'><div class='card'><p class='small' style='margin:0'>불러오는 중…</p></div></div>
+<div id='adt'></div>
+</section>
+<div class="disc">이 결과는 지침과 법령을 바탕으로 한 참고용 안내입니다. 애매한 지출은 쓰기 전에 관할 구 담당자에게 먼저 확인하고, 보조금 전용카드·전용계좌 사용과 증빙 보관을 꼭 지켜 주세요. 주민등록번호 등 개인정보는 입력하지 마세요.</div>
+</main>
+<script>
+/* ===== 판정 규칙표 (지침 개정 시 이 부분만 수정) =====
+ f: n=국고보조금, l=지방비, e=후원금·전입금 등 / o=적정, x=부적정, c=조건·추가 확인 필요
+ 쪽수는 각 문서에 인쇄된 쪽번호 기준 */
+const G="2026 지역아동센터 지원사업 안내",R="사회복지법인·시설 재무·회계 규칙",S="사회복지사업법",C="아동복지법",B="2027 지방자치단체 예산편성 운영기준";
+const LC=["c","지자체 교부조건·지자체 기준에 따름(지침 p.114)"];
+const EC=["c","후원금은 지정한 용도 안에서만, 세출예산에 편성된 경우에만 사용 가능(재무회계규칙 제41조의7·제15조)"];
+const RULES=[
+{n:"직책보조비",k:["직책보조비","직책수당"],a:"01-12-122 업무추진비 ▸ 직책보조비",f:{n:["x","보조금에서 집행할 수 없음"],l:LC,e:["c","비지정후원금은 업무추진비 사용 금지(지침 p.145)"]},why:"업무추진비 중 직책보조비는 보조금으로 집행할 수 없다고 정하고 있습니다.",d:[],c:[[G+" p.150","직책보조비는 보조금 집행 불가"],[G+" p.145","비지정후원금은 직책보조비 등 업무추진비 사용 금지"]]},
+{n:"자원봉사자 식사·간식비",k:["자원봉사","봉사자","봉사활동"],a:"지침에서 확인되지 않음",f:{n:["c","직접 정한 조항 없음 → 사전 문의"],l:LC,e:EC},why:"자원봉사자 식사비를 허용하거나 금지한 조항을 이번 자료에서 찾지 못했습니다. 비슷한 사례로 회의 참석자 식비는 보조금 집행이 불가하고, 업무추진비는 시설운영에 꼭 필요한 최소한으로만 집행해야 합니다. 가능하다고 단정하지 말고 관할 시·군·구에 먼저 문의하세요.",d:["관할 시·군·구 사전 문의 결과(문서 또는 기록)"],c:[[G+" p.150","회의 등 참석자 식비는 보조금 집행 불가, 업무추진비는 필요한 최소한으로"]]},
+{n:"간식·급식비",k:["간식","급식","급간식","식재료","도시락"],a:"지침에서 확인되지 않음 (프로그램비·운영비 중 어디에 해당하는지 확인 필요)",f:{n:["c","구입비를 보조금으로 쓸 수 있는지 직접 정한 조항이 없어 사전 문의가 필요해요"],l:LC,e:EC},why:"급·간식 제공은 센터의 기본 서비스지만, 구입비를 운영비·프로그램비 중 어디에서 집행할 수 있는지 정한 조항은 이번 자료에서 찾지 못했습니다. 야간 연장돌봄사업 참여기관은 급·간식을 제공하지 않고 보호자가 제공한 것만 가능하다고 정하고 있어요. 가능하다고 단정하지 말고 관할 구 담당자에게 먼저 확인하세요.",d:["관할 구 사전 확인 결과(문서 또는 기록)"],c:[[G+" p.232·p.241","야간 연장돌봄사업 참여기관은 급·간식 미제공, 보호자 제공분은 가능"]]},
+{n:"회의·모임 참석자 식비",k:["회의","식비","다과","간담회","워크숍","회의비"],a:"01-12-123 업무추진비 ▸ 회의비",f:{n:["x","참석자에게 제공하는 식비는 집행 불가"],l:LC,e:["c","비지정후원금은 업무추진비 사용 금지(지침 p.145)"]},why:"회의 등을 하면서 참석자에게 제공하는 식비는 보조금으로 집행할 수 없습니다. 회의비를 쓰는 경우에는 회의 증빙을 갖춰야 합니다.",d:["회의 개최 내부결재문서","참석자 명단","회의자료","회의 사진"],c:[[G+" p.150","참석자 식비 보조금 집행 불가, 회의비 증빙 첨부"]]},
+{n:"시설 월세·건물 임차료",k:["월세","임차료","임대료"],a:"01-13-137 운영비 ▸ 기타운영비 (월세는 기타운영비로 작성)",f:{n:["x","보조금에서 지출할 수 없음"],l:LC,e:["c","후원금 지정 용도·예산 편성 여부 확인"]},why:"시설의 월세 등 건물 임차료는 보조금에서 지출할 수 없습니다.",d:[],c:[[G+" p.152","건물임차료는 보조금 지출 불가"],[G+" p.148","월세는 사무비-운영비-기타운영비로 작성"]]},
+{n:"전기·수도·가스·통신 등 공공요금",k:["전기","수도","가스","통신","공공요금","전화","인터넷","난방","우편","오물"],a:"01-13-133 운영비 ▸ 공공요금 (냉난방 연료는 136 연료비)",f:{n:["c","시설 전용공간의 계량기로 확인된 요금만 가능"],l:LC,e:EC},why:"시설 전용공간에서 쓰고 계량기(보조계량기)로 확인된 요금만 지출할 수 있습니다. 다른 공간과 섞어 쓰는 요금은 불가합니다.",d:["계량기·보조계량기 검침 또는 요금 확인자료","(계량기 설치 불가 시) 바닥면적 비율 배분 근거 또는 상가관리규약"],c:[[G+" p.151","공공요금은 전용공간 계량기 확인분만 지출 가능, 혼용분 불가"]]},
+{n:"협(의)회 가입비·회비",k:["협회","회비","가입비","연대비"],a:"01-13-134 운영비 ▸ 제세공과금",f:{n:["x","보조금에서 지출 불가"],l:LC,e:["o","비지정후원금·전입금 등 다른 재원에서는 지출 가능"]},why:"각종 단체·협(의)회 가입비와 회비는 보조금에서는 쓸 수 없고, 다른 재원에서는 쓸 수 있습니다.",d:[],c:[[G+" p.152","협회 가입비·회비는 보조금 불가, 타 재원 가능"]]},
+{n:"과태료·가산금·연체료",k:["과태료","가산금","연체","벌금"],a:"해당 없음(시설회계 지출 불가)",f:{n:["x","시설회계에서 지출 불가"],l:["x","시설회계에서 지출 불가"],e:["x","시설회계에서 지출 불가"]},why:"공과금 연체 등으로 생긴 가산금과 과태료는 시설회계에서 지출할 수 없습니다. 납기를 지켜 주세요.",d:[],c:[[G+" p.152","가산금·과태료는 시설회계에서 지출 불가"]]},
+{n:"시설차량 유류·정비·소모품",k:["유류","주유","기름","경유","휘발유","차량","엔진오일","정비","통학버스"],a:"01-13-135 운영비 ▸ 차량비",f:{n:["c","시설(대표자·법인·시설장·시설 명의) 차량을 시설운영에 쓴 경우만"],l:LC,e:EC},why:"시설 명의 차량을 시설운영용으로 쓴 경우에만 보조금으로 지출할 수 있고, 운행일지를 써야 합니다. 차량 구입 취·등록세는 보조금 지출 불가입니다.",d:["차량운행일지(서식 22호)","유류수불대장(서식 23호)","영수증"],c:[[G+" p.152","차량비는 시설차량 시설운영용 사용 시 가능, 구입 관련 제세는 불가"]]},
+{n:"출장 교통비·개인차량 유류비",k:["출장","여비","교통비","개인차량","통행료"],a:"01-13-131 운영비 ▸ 여비",f:{n:["c","회의·업무협의 등 시설운영 출장만. 개인차량은 불가피한 경우만"],l:LC,e:EC},why:"시설 운영을 위한 회의·업무협의 출장에 한해 쓸 수 있습니다. 개인차량 유류비는 시설차량이 없거나 쓰기 어려운 불가피한 경우에 여비로 지급합니다.",d:["출장신청서(출장보고서)","회의참석 공문","통행료 영수증","유류비 산출근거 (거리÷연비)×유가","오피넷 유가 출력물","차량등록증 사본"],c:[[G+" p.151","출장여비와 개인차량 유류비 산출·증빙 방법"]]},
+{n:"종사자 교육비·교육여비",k:["교육","연수","보수교육","vms","교육비"],a:"01-13-131 여비 / 01-13-132 수용비 및 수수료(교육비)",f:{n:["c","정해진 주관기관·인정 교육만 가능"],l:LC,e:EC},why:"중앙부처·지자체·아동권리보장원·시도지원단 주관 교육, 사회복지사 보수교육, 인정기관의 선택교육 등에 한해 보조금으로 쓸 수 있습니다.",d:["교육 안내 공문 또는 수료증","출장신청서"],c:[[G+" p.151","종사자 교육여비는 정해진 교육에 한해 지출 가능"]]},
+{n:"비품·집기·가전 등 자산 구입",k:["노트북","컴퓨터","냉장고","에어컨","tv","티비","책상","의자","가전","비품","집기","공기청정기","프린터","복합기","청소기","세탁기","키보드","마우스","모니터","스피커","태블릿","카메라","선풍기","정수기","캐비닛","책장","프로젝터","자산"],a:"02-21-212 재산조성비 ▸ 자산취득비",f:{n:["x","운영비로는 자산취득 성격의 물품 구입 불가"],l:["c","지방보조금도 자본적 경비를 뺀 경상보조가 원칙, 교부조건 확인"],e:["c","예산 편성·후원금 용도 확인, 구입 시 비품관리대장 등재"]},why:"국고보조금(운영비)은 자본적 경비를 뺀 경상보조금이라 자산 성격 비품은 살 수 없습니다. 예외로 프로그램 진행용 50만원 미만 소모품은 운영비로 가능합니다.",d:["(타 재원 구입 시) 비품관리대장 등재"],c:[[G+" p.152","자산취득 성격 물품은 운영비로 구입 불가, 프로그램용 50만원 미만 소모품은 가능"],[G+" p.149","시설은 비품관리대장 등 회계장부 비치"],[B+" p.112","민간경상사업보조는 자본적 경비 제외, 법정운영비보조는 운영비만"]]},
+{n:"프로그램용 소모품(50만원 미만)",k:["소모품","50만원미만"],a:"01-13-132 수용비 또는 03-31 프로그램비",f:{n:["c","프로그램 진행용이고 50만원 미만일 때만"],l:LC,e:EC},lim:500000,why:"프로그램 진행을 위한 소모품은 50만원 미만일 때 운영비로 집행할 수 있습니다. 50만원 이상이거나 오래 쓰는 물품은 자산 성격으로 볼 수 있어 불가합니다.",d:["프로그램 진행 관련 자료","영수증"],c:[[G+" p.152","프로그램 진행용 50만원 미만 소모품은 운영비 집행 가능"]]},
+{n:"사무용품·인쇄·도서·소규모 수선 등",k:["사무용품","문구","볼펜","지우개","복사용지","인쇄","도서","수수료","사인펜","형광펜","연필","샤프","=자","가위","=풀","테이프","스테이플러","호치키스","클립","집게","포스트잇","메모지","=노트","공책","a4","종이","=파일","바인더","서류철","봉투","인주","라벨","스티커","프린터토너","프린터잉크","복합기토너","토너","잉크","건전지","필기구","문구류","택배","소규모수선","청소용품","주차료","공고료","등기료","운송비","포장비"],a:"01-13-132 운영비 ▸ 수용비 및 수수료",f:{n:["o","수용비 및 수수료로 집행 가능"],l:LC,e:EC},why:"볼펜·지우개·복사용지 같은 사무용품, 인쇄, 도서구입, 수수료, 운송비, 소규모 수선 등은 수용비 및 수수료(132목)로 집행할 수 있습니다. 다만 물건의 성질상 오래 쓰거나 고정자산으로 취급되는 집기류(키보드·모니터 등)는 자산취득비(212목)라 운영비로 살 수 없어요.",d:[],c:[[G+" p.147","수용비 및 수수료 목의 내용(오래 쓰는 집기류는 212목 자산취득비)"]]},
+{n:"시설 수리·보수·설비 교체",k:["수리","보수","수선","설비","공사","도배","장판","리모델링","교체"],a:"01-13-132(소규모 수선) / 02-21-213 시설장비유지비",f:{n:["c","소규모 수선만 가능, 시설장비유지비는 운영비로 불가"],l:LC,e:EC},why:"소규모 수선비는 수용비로 쓸 수 있지만, 건물·설비 유지관리 성격의 시설장비유지비는 운영비에서 지출할 수 없습니다. 어느 쪽인지 규모와 내용으로 확인하세요.",d:["견적서·수리내역","수리 전후 사진"],c:[[G+" p.153","소규모 수선은 수용비, 시설장비유지비는 운영비 지출 불가"]]},
+{n:"보험료·자동차세 등 제세공과금",k:["보험","화재","아동안전","책임보험","자동차세","제세","공과금"],a:"01-13-134 운영비 ▸ 제세공과금",f:{n:["o","운영비에서 집행 가능(화재·아동안전 보험은 1순위)"],l:LC,e:EC},why:"법령에 따라 내는 제세(자동차세 등)와 화재·자동차 보험료는 제세공과금(134목)으로 운영비에서 집행할 수 있어요. 화재·아동안전 보험은 운영비에서 가장 먼저 집행해야 합니다.",d:["보험증권 또는 납입영수증"],c:[[G+" p.152","화재·아동안전 보험은 운영비 1순위 집행"]]},
+{n:"명절·생일 선물, 회식, 경조사비",k:["명절","생일","선물","회식","경조사","격려","만찬","포상금","축하"],a:"01-12-121 업무추진비 ▸ 기관운영비 (지자체 지침 확인)",f:{n:["c","국고보조금으로 가능하다는 근거를 확인하지 못함 → 사전 문의"],l:LC,e:["c","비지정후원금은 업무추진비 사용 금지(지침 p.145)"]},why:"이런 경비는 업무추진비(기관운영비)로 편성하는 것이 적절하다고 하지만, 업무추진비 전체가 국고보조금으로 집행 가능한 것은 아닙니다. 시설운영에 꼭 필요한 최소한의 범위인지 지자체에 확인하세요.",d:["관할 시·군·구 사전 확인 결과"],c:[[G+" p.145","명절·생일선물, 격려 만찬, 경조사비는 업무추진비로 편성, 모두 국비 집행 가능은 아님"],[G+" p.150","업무추진비는 시설운영에 필요한 최소한으로"]]},
+{n:"프로그램 운영비(교구·체험·재료 등)",k:["프로그램","체험","교구","활동비","문화","현장학습","수업","동아리","놀이"],a:"03-31-311 사업비 ▸ 프로그램비",f:{n:["o","이용아동 보호·교육·문화 프로그램 운영비로 집행 가능"],l:LC,e:EC},why:"이용아동의 보호, 교육, 문화 등 프로그램 운영에 드는 비용은 프로그램비로 쓸 수 있습니다. 월평균 프로그램비는 최소 기준액 이상 지출해야 합니다.",d:[],c:[[G+" p.153","프로그램비는 이용아동 프로그램 운영 비용"],[G+" p.114","월평균 프로그램비는 최소 기준 이상 지출"]]},
+{n:"프로그램 강사비",k:["강사","강사비","강사료","특강"],a:"03-31-311 사업비 ▸ 프로그램비",f:{n:["c","프로그램에 필요한 자격을 갖춘 강사인지 확인"],l:LC,e:EC},why:"프로그램 진행에 필요한 강사비는 프로그램비로 쓸 수 있습니다. 관련 자격이 있는 강사인지 확인해야 합니다.",d:["강사 자격증","경력증명서","영수증·지급 증빙"],c:[[G+" p.153","강사비는 프로그램비 가능, 자격증·경력증명서 확인"]]},
+{n:"종사자 인건비를 프로그램비로 지급",k:["종사자인건비","운전기사","종사자수당","시설장수당"],a:"01-11 인건비 항",f:{n:["x","종사자 인건비는 프로그램비에서 지출 불가"],l:LC,e:EC},why:"종사자에게 주는 인건비는 프로그램비가 아니라 인건비 항에서 지출해야 합니다. 차량 운전을 위해 기사를 따로 고용하거나 종사자가 운전하는 경우도 프로그램비로 인건비를 줄 수 없습니다.",d:[],c:[[G+" p.153","종사자 인건비는 프로그램비 지출 불가"]]},
+{n:"종사자 급여·퇴직적립금·4대보험",t:"인",k:["급여","월급","인건비","퇴직","4대보험","사회보험","수당"],a:"01-11 인건비 ▸ 급여·제수당·퇴직적립금·사회보험부담금",f:{n:["c","법정종사자 인건비만, 최저임금·사회보험·상근 조건 확인"],l:LC,e:EC},why:"최저임금 이상 지급, 사회보험 가입, 퇴직급여 지급이 필요하고, 국고 인건비 대상 생활복지사는 기본운영시간(8시간) 상근해야 합니다. 운영비와 인건비 사이 전용은 불가합니다.",d:["근로계약서","급여대장","4대보험 납부 확인"],c:[[G+" p.150","인건비 사용 기준(최저임금·사회보험·퇴직급여)"],[G+" p.115","국고 인건비 생활복지사 상근, 미채용 인건비 불용액 반납"],[G+" p.112","운영비와 인건비 간 전용 불가"],["광주 호봉제 운영지침(안) p.2~9","호봉별 기본급·시비 추가지원 기준('호봉별 인건비' 탭 참고)"]]}
+];
+const COMMON=[[R+" 제29조①","시설 보조금 지출은 보조금 결제 전용카드나 전용계좌로 해야 함"],[R+" 제15조","예산은 세출예산이 정한 목적 외에 사용 불가"],[S+" 제42조②·③","보조금은 목적 외 사용 불가, 위반 시 반환명령"],[C+" 제56조","거짓·부정한 방법으로 경비 지원을 받은 경우 등 시설 개선, 6개월 이내 사업정지, 시설장 교체, 폐쇄 명령"],[C+" 제61조","교부조건 위반, 부정 교부, 사용잔액 등의 경우 보조금 반환명령"],["보조금 관리에 관한 법률 제33조","부정수급 등의 경우 지급한 보조금의 전부 또는 일부 반환명령(환수)"],["보조금 관리에 관한 법률 제33조의2","부정수급 시 반환금과 별도로 제재부가금 부과·징수"],[S+" 제40조","회계부정 등이 발견되면 시설 개선·사업정지·시설장 교체·폐쇄 명령"]];
+const COMDOC=["내부기안과 지출결의서(지침 p.149)","영수증·카드전표 등 증빙","보조금 전용카드·전용계좌 사용 내역"];
+const V={o:["적정","🟢","ok"],x:["부적정","🔴","no"],c:["조건 확인·추가 확인 필요","🟡","chk"]};
+const FN={n:"국고보조금",l:"지방비(시·구)",e:"후원금·전입금 등"};
+/* 보조사업 목록: [세부사업명, 편성목, 재원비율(균=국비·시=시비·구=구비, %), 성격(운=운영·프로그램 / 인=인건비), 1=사업 고유 집행기준 미반영] — 보조금 교부현황 예산현황 기준 */
+const R5={균:50,시:25,구:25};
+const PR=[
+["지역아동센터운영비지원","기본운영비지원",R5,"운"],
+["지역아동센터운영비지원","추가운영비지원",R5,"운"],
+["지역아동센터운영비추가지원","운영비추가지원",{시:100},"운"],
+["특성별추가지원","특화프로그램형",R5,"운",1],
+["특성별추가지원","시간연장형",R5,"운",1],
+["특성별추가지원","토요운영",R5,"운",1],
+["지역아동센터인건비지원","인건비지원",R5,"인"],
+["지역아동센터시비충당기본급지원","기본급추가분지원",{시:60,구:40},"인",0,1],
+["지역아동센터시비충당기본급지원","보전수당",{시:100},"인",0,1],
+["지역아동센터시비충당기본급지원","명절휴가비",{시:100},"인",0,1],
+["지역아동센터시비충당기본급지원","복지포인트",{시:100},"인",1],
+["지역아동센터시비충당기본급지원","건강검진비",{시:100},"인",1],
+["지역아동센터급식도우미인건비지원","급식도우미인건비지원",{구:100},"인",1],
+["아동야간연장돌봄시설운영지원","야간연장돌봄지원",R5,"운",1],
+["지역아동센터틈새돌봄지원","틈새돌봄급식지원",R5,"운",1],
+["지역아동센터틈새돌봄지원","틈새돌봄지원",R5,"운",1],
+["지역아동센터점심돌봄지원","점심돌봄급식지원",R5,"운",1],
+["지역아동센터점심돌봄지원","점심돌봄지원",R5,"운",1]
+];
+const FL={균:"국비(균)",시:"시비",구:"구비"};
+/* ===== 화면 ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const norm=s=>s.toLowerCase().replace(/\s+/g,"");
+const sel=$("fund");sel.innerHTML='<option value="" selected disabled>보조사업명을 선택해 주세요</option>';
+let og,last="";PR.forEach((p,i)=>{if(p[0]!==last){og=document.createElement("optgroup");og.label=p[0];sel.appendChild(og);last=p[0]}const o=document.createElement("option");o.value=i;o.textContent=p[1];og.appendChild(o)});
+sel.insertAdjacentHTML("beforeend",'<option value="e">보조금 아님(후원금·전입금 등)</option>');
+sel.onchange=()=>{$("fmsg").textContent="";try{localStorage.setItem('fd',sel.value)}catch(e){}};try{const sv=localStorage.getItem('fd');if(sv&&[...sel.options].some(o=>o.value===sv))sel.value=sv}catch(e){}
+/* ===== 분야·항목 드롭다운 (규칙 이름으로 연결, 규칙 추가 시 여기에도 이름 추가) ===== */
+const CAT=[
+["🏢 운영비 (공과금·임차·보험)",["전기·수도·가스·통신 등 공공요금","보험료·자동차세 등 제세공과금","시설 월세·건물 임차료","협(의)회 가입비·회비","과태료·가산금·연체료"]],
+["🎨 프로그램",["프로그램 운영비(교구·체험·재료 등)","프로그램 강사비","프로그램용 소모품(50만원 미만)"]],
+["🖨️ 물품 구입·수리",["사무용품·인쇄·도서·소규모 수선 등","비품·집기·가전 등 자산 구입","시설 수리·보수·설비 교체"]],
+["🚗 차량·출장·교육",["시설차량 유류·정비·소모품","출장 교통비·개인차량 유류비","종사자 교육비·교육여비"]],
+["🍱 식비·업무추진비",["간식·급식비","회의·모임 참석자 식비","명절·생일 선물, 회식, 경조사비","자원봉사자 식사·간식비","직책보조비"]],
+["👩‍🏫 인건비",["종사자 급여·퇴직적립금·4대보험","종사자 인건비를 프로그램비로 지급"]]];
+const RCAT={};CAT.forEach(c=>c[1].forEach(n=>RCAT[n]=c[0]));
+const rByN=n=>RULES.find(r=>r.n===n);
+const cs=$('cat'),is=$('itm'),qs=$('qs');let CAND=[],CALL=0;
+cs.innerHTML='<option value="">전체 분야</option>'+CAT.map((c,i)=>'<option value="'+i+'">'+esc(c[0])+'</option>').join('');
+/* 검색어가 있으면 키워드·항목명으로 후보를 찾고, 분야를 골랐으면 그 분야 안에서만 */
+function cands(){const t=qs.value.trim(),c=CAT[cs.value];let L;
+ if(t){const nq=norm(t);L=find(t).map(r=>r.n);RULES.forEach(r=>{if(norm(r.n).includes(nq)&&!L.includes(r.n))L.push(r.n)})}else L=c?c[1].slice():[];
+ CALL=L.length;return c?L.filter(n=>RCAT[n]===c[0]):L}
+function fillItm(){const t=qs.value.trim(),prev=is.value;CAND=cands();
+ const op=n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>';
+ const head=!t&&!CAT[cs.value]?'분야를 고르거나 검색해 주세요':t&&!CAND.length?'일치하는 항목 없음':(t?'검색 결과 '+CAND.length+'개 · 골라 주세요':'항목을 골라 주세요');
+ let body='';if(t&&!CAT[cs.value]){CAT.forEach(c=>{const g=CAND.filter(n=>RCAT[n]===c[0]);if(g.length)body+='<optgroup label="'+esc(c[0])+'">'+g.map(op).join('')+'</optgroup>'})}else body=CAND.map(op).join('');
+ is.innerHTML='<option value="" selected disabled>'+head+'</option>'+body;is.disabled=!CAND.length;if(CAND.includes(prev))is.value=prev;
+ $('qhint').textContent=t&&!CAND.length&&CALL?'고른 분야에는 없고 다른 분야에 '+CALL+'개 있어요. 분야를 ‘전체 분야’로 바꿔 보세요.':t&&!CAND.length?'목록에 없는 지출이에요. 이대로 확인하면 담당자 문의 안내가 나와요.':'분야·항목을 고르거나 검색어로 찾아 보세요. 목록에 없으면 검색어만 적고 확인하면 돼요.'}
+cs.onchange=fillItm;qs.oninput=fillItm;fillItm();
+function pick(n){if(!RCAT[n])return false;qs.value='';cs.value=CAT.findIndex(x=>x[0]===RCAT[n]);fillItm();is.value=n;return true}
+
+function find(t){const q=norm(t),tk=t.toLowerCase().split(/[\s,·/、+&()]+/).filter(Boolean);const hit=w=>w[0]==='='?tk.some(x=>new RegExp('^'+w.slice(1)+'[를을와과랑이가은는도등]?$').test(x)):q.includes(norm(w));return RULES.map(r=>({r,s:r.k.filter(hit).reduce((a,w)=>a+w.replace(/^=/,'').length,0)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s).map(o=>o.r)}
+function show(rule,alts,fund,amt){
+ const P0=(fund==="a"||fund==="e")?null:PR[fund];const fk=fund==="e"?"e":fund==="a"?"n":(P0[2]["균"]?"n":"l");let [v,txt]=rule.f[fk];if(P0&&P0[5]&&rule.t!=="인"){v="x";txt="호봉제 추가지원 인건비는 인건비 외 용도·임의 수당으로 쓸 수 없고 잔액은 반납(광주 호봉제 운영지침(안) p.8)"}
+ if(rule.lim&&amt&&amt>=rule.lim&&fk==="n"){v="x";txt="50만원 이상이면 소모품이 아닌 자산 구입으로 봐서 불가"}
+ const [lab,ic,cl]=V[v];
+ let h=`<div class="ban ${cl}"><b>${({o:"쓸 수 있어요",x:"쓸 수 없어요",c:"조건을 확인해 주세요"})[v]}</b><p><strong>${esc(rule.n)}</strong> · ${esc(P0?P0[0]+" ▸ "+P0[1]:fund==="e"?"후원금·전입금 등":"국고보조금 기준(가장 엄격)")}<br>${esc(txt)}</p></div>`;
+ if(P0){const W=""+(P0[3]==="인"&&rule.t!=="인"?`<p class="small">⚠️ 인건비 보조사업입니다. 지침은 운영비와 인건비 간 전용을 불가로 정하고 있습니다(지침 p.112).</p>`:"")+(P0[3]==="운"&&rule.t==="인"?`<p class="small">⚠️ 운영비 보조사업입니다. 인건비 성격 지출은 인건비 보조금에서 집행해야 합니다(지침 p.112).</p>`:"")+(P0[5]?`<p class="small">📘 광주 호봉제 운영지침(안) 적용: 기본급 추가분(시·구비)·명절휴가비·보전수당은 추가 인건비로만 쓰고 임의 수당은 불가하며 집행잔액은 반납합니다(p.8). 호봉별 금액은 ‘호봉별 인건비’ 탭에서 계산하세요.</p>`:"")+(P0[4]?`<p class="small">⚠️ 이 사업 고유의 집행기준은 아직 규칙표에 없습니다. 일반 기준으로 판정했으니 교부조건과 지침 해당 부분을 함께 확인하세요.</p>`:"");if(W)h+=`<div class="card"><h2>⚠️ 이 보조사업에서 주의할 점</h2>${W}</div>`}
+ h+=`<div class="card"><h2>✅ 판단 이유</h2><p>${esc(rule.why)}</p></div>`;
+ h+=`<div class="card"><h2>💰 재원별로 보면</h2><table><tr><th>재원</th><th>판정</th><th>설명</th></tr>${["n","l","e"].map(k=>{const [a,b]=rule.f[k];const x=(k===fk&&v!==a)?["x",txt]:[a,b];return `<tr><td>${FN[k]}${(P0&&((k==="n"&&P0[2]["균"])||(k==="l"&&(P0[2]["시"]||P0[2]["구"]))))||(!P0&&fund==="e"&&k==="e")?" ◀ 이 사업":""}</td><td class="tag ${V[x[0]][2]}">${V[x[0]][1]} ${V[x[0]][0].split("·")[0]}</td><td>${esc(x[1])}</td></tr>`}).join("")}</table><p class="small">같은 지출도 재원과 교부조건에 따라 달라질 수 있습니다.</p></div>`;
+ h+=`<div class="card"><h2>📒 회계 계정과목 (관·항·목)</h2><p>${esc(rule.a)}</p><p class="small">세출예산에 편성된 과목 안에서만 지출할 수 있습니다(재무회계규칙 제15조).</p></div>`;
+ h+=`<div class="card"><h2>🗂️ 챙겨야 할 서류</h2><ul class="cl">${rule.d.concat(COMDOC).map(d=>`<li><label style="display:inline;font-weight:400"><input type="checkbox"> ${esc(d)}</label></li>`).join("")}</ul></div>`;
+ h+=`<div class="card"><h2>📚 근거 조항</h2>${rule.c.map(c=>`<div class="cite"><b>${esc(c[0])}</b>${esc(c[1])}</div>`).join("")}<details><summary>공통 근거 보기</summary>${COMMON.map(c=>`<div class="cite"><b>${esc(c[0])}</b>${esc(c[1])}</div>`).join("")}</details><p class="small">쪽수는 각 문서에 인쇄된 쪽번호 기준입니다.</p></div>`;
+ h+=RISK;if(alts.length)h+=`<div class="card"><h2>비슷한 항목도 확인해 보세요</h2><div class="chips">${alts.map(a=>`<button class="chip" data-n="${esc(a.n)}">${esc(a.n)}</button>`).join("")}</div></div>`;
+ const sm=`[보조금 사용 사전 확인]\n- 지출 내용: ${rule.n}${amt?" ("+amt.toLocaleString("ko-KR")+"원)":""}\n- 보조사업: ${P0?P0[0]+" ▸ "+P0[1]:fund==="e"?"후원금·전입금 등":"미선택(국비 기준)"}\n- 판정: ${({o:"적정",x:"부적정",c:"조건 확인 필요"})[v]} (${txt})\n- 회계과목: ${rule.a}\n- 준비서류: ${rule.d.concat(COMDOC).join(", ")}\n- 근거: ${rule.c.map(c=>c[0]).join(" / ")}\n※ 참고용 확인 결과이며 최종 판단은 관할 지자체 확인이 필요합니다.`;
+ h=h.replace('</div>','</div><div class="chips"><button class="chip" id="cp">📋 품의서에 붙일 요약 복사</button></div>');
+ $("out").innerHTML=h;$("cp").onclick=()=>cpy(sm,$("cp"));
+ $("out").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const r=RULES.find(x=>x.n===b.dataset.n);show(r,alts.concat(rule).filter(x=>x!==r),fund,amt);window.scrollTo(0,0)});
+}
+function none(t){const fq=LAST.fund,pq=(fq&&fq!=="a"&&fq!=="e"&&PR[fq])?PR[fq][0]+" ▸ "+PR[fq][1]:"(해당 사업명)";const qq=`[보조금 집행 문의]\n- 보조사업: ${pq}\n- 지출 내용: ${t}${LAST.amt?" ("+LAST.amt.toLocaleString("ko-KR")+"원)":""}\n- 문의: 위 지출을 해당 보조금으로 집행할 수 있는지, 필요한 증빙은 무엇인지 확인 부탁드립니다.\n- 참고: 2026 사업안내와 재무회계규칙에서 직접 규정을 찾지 못했습니다.`;setTimeout(()=>{const b=$("cq");if(b)b.onclick=()=>cpy(qq,b)},0);
+ $("out").innerHTML=`<div class="ban uk"><b>⚪ 지침에서 확인되지 않음</b><p>“${esc(t)}”에 해당하는 규정을 이번 자료에서 찾지 못했습니다. 가능하다고 단정할 수 없으니 관할 시·군·구 담당자에게 먼저 문의하세요.</p></div><div class="chips"><button class="chip" id="cq">📋 담당자 문의 문구 복사</button></div><div class="card"><h2>확인할 때 기본 원칙</h2><ul><li>아동 보호·교육·문화 등 시설 운영에 직접 필요한 비용인가요?</li><li>세출예산에 편성된 관·항·목인가요?</li><li>자산 취득 성격(오래 쓰는 비품)은 아닌가요?</li><li>증빙(지출결의서, 영수증, 전용카드 내역)을 갖출 수 있나요?</li></ul></div><div class="card"><h2>공통 근거</h2>${COMMON.map(c=>`<div class="cite"><b>${esc(c[0])}</b>${esc(c[1])}</div>`).join("")}</div>`;
+}
+const BJ=[2477200,2538600,2606200,2712200,2824500,2940500,3061500,3183000,3301000,3426800,3542900,3647900,3739600,3828600,3914000,3994600,4071400,4146100],BS=[2281800,2324300,2366500,2411500,2475400,2538700,2633500,2737600,2835500,2921200,2997200,3062600,3125400,3189500,3255800,3328000,3399600,3467900],HJ=[2279100,2335600,2397800,2495300,2598600,2705300,2816600,2928400,3037000,3152700,3259500,3356100,3440500,3522400,3600900,3675100,3745700,3814500],HS=[2190600,2231400,2271900,2315100,2376400,2437200,2528200,2628100,2722100,2804400,2877400,2940100,3000400,3062000,3125600,3194900,3263700,3329200];
+const FIX={j:2696000,s:2365000},NAT={j:3222000,s:2826000},K=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const ph=$('phb');for(let i=1;i<=18;i++)ph.insertAdjacentHTML('beforeend',`<option value='${i}'>${i===18?'18호봉 이상':i+'호봉'}</option>`);
+function bonus(t,h){const i=h-1,j=t==='j',r=(j?HJ:HS)[i];return{base:(j?BJ:BS)[i],r,fx:FIX[t],pay:Math.max(FIX[t],r)}}
+$('hbt').innerHTML=`<table><tr><th>호봉</th><th>시설장</th><th>생활복지사</th></tr>${HJ.map((_,i)=>`<tr><td>${i+1}${i===17?'+':''}</td><td>${K(bonus('j',i+1).pay)}</td><td>${K(bonus('s',i+1).pay)}</td></tr>`).join('')}</table><p class='small'>월 기본급. 시설장 92%·생활복지사 96% 적용, 고정급(2,696,000원·2,365,000원) 이상 보장(붙임1, p.9).</p>`;
+function ym(){const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')}
+const D=v=>v?new Date(v+'T00:00:00'):null;
+const mBet=(a,b)=>{let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())m--;return Math.max(0,m)};
+const ageAt=(bd,d)=>{let a=d.getFullYear()-bd.getFullYear();if(d.getMonth()<bd.getMonth()||(d.getMonth()===bd.getMonth()&&d.getDate()<bd.getDate()))a--;return a};
+const fmtD=d=>d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
+function refD(){const v=$('pm').value;return v?new Date(v+'-01T00:00:00'):new Date(new Date().getFullYear(),new Date().getMonth(),1)}
+$('pm').value=ym();
+function taxAnn(S,np,hi,dep,kid){
+ const ed=S<=5e6?S*.7:S<=15e6?3.5e6+(S-5e6)*.4:S<=45e6?7.5e6+(S-15e6)*.15:S<=1e8?12e6+(S-45e6)*.05:Math.min(14.75e6+(S-1e8)*.02,2e7);
+ const tb=Math.max(0,S-ed-1.5e6*dep-np-hi);
+ const br=[[14e6,.06],[50e6,.15],[88e6,.24],[150e6,.35],[300e6,.38],[500e6,.40],[1e9,.42],[Infinity,.45]];let t=0,p=0;for(const [u,r] of br){if(tb>p)t+=(Math.min(tb,u)-p)*r;p=u}
+ let cr=t<=1.3e6?t*.55:715000+(t-1.3e6)*.3;const lim=S<=33e6?740000:S<=70e6?Math.max(660000,740000-(S-33e6)*.008):S<=120e6?Math.max(500000,660000-(S-70e6)*.5):Math.max(200000,500000-(S-120e6)*.5);cr=Math.min(cr,lim);
+ const ck=kid<=0?0:kid===1?250000:kid===2?550000:550000+(kid-2)*400000;
+ return{tb,t,cr,ck,tax:Math.max(0,t-cr-ck-130000)}}
+function limitInfo(bd,L){const lim=new Date(bd.getFullYear()+L,bd.getMonth(),bd.getDate());const day=lim.getMonth()<6?new Date(lim.getFullYear(),5,30):new Date(lim.getFullYear(),11,31);return{day,stop:new Date(day.getFullYear(),day.getMonth()+1,1)}}
+function autoHB(){const j=D($('jd').value);if(!j){$('hbmsg').textContent='생년월일과 입사일을 넣으면 호봉이 자동으로 정해져요. 호봉은 직접 고를 수도 있어요.';return null}
+ const ref=refD(),n=id=>Number($(id).value)||0,prior=n('c1y')*12+n('c1m')+0.8*(n('c2y')*12+n('c2m')),cur=mBet(j,ref),tot=cur+prior,h=Math.min(18,1+Math.floor((tot+1e-9)/12));
+ ph.value=h;let nx;if(h<18){const k=Math.max(1,Math.ceil(12*h-tot-1e-9));nx=' 다음 승급은 '+fmtD(new Date(ref.getFullYear(),ref.getMonth()+k,1))+'('+(h+1)+'호봉 예상)이에요.'}else nx=' 상한 호봉이에요.';
+ $('hbmsg').textContent='입사 후 '+cur+'개월'+(prior?' + 이전 경력 환산 '+prior.toFixed(1)+'개월':'')+' → '+h+'호봉으로 계산했어요.'+nx+' 실제 호봉은 임용권자가 획정하고 자치구가 확인합니다.';return h}
+['jd','pm','c1y','c1m','c2y','c2m'].forEach(id=>{$(id).addEventListener('input',autoHB);$(id).addEventListener('change',autoHB)});
+ph.addEventListener('change',()=>{$('hbmsg').textContent='직접 선택한 '+ph.value+'호봉으로 계산해요.'});
+$('pgo').onclick=()=>{track({k:'p'});
+ const t=$('ptype').value,j=t==='j',ref=refD();autoHB();const h=Number(ph.value),b=bonus(t,h);
+ const bd=D($('bd').value),jd=D($('jd').value),age=bd?ageAt(bd,ref):null,n65=!!(bd&&jd&&ageAt(bd,jd)>=65),rep=j&&$('rep').checked;
+ const I=insur(b.pay,age,j,n65,rep),dep=Math.max(1,Number($('dep').value)||1),kid=Math.max(0,Number($('kid').value)||0);
+ const A=age===null?40:age,w={np:(A<60?b.pay*0.0475:0),hi:b.pay*0.03595,lt:b.pay*0.0719*0.1314/2,ei:(rep||n65)?0:b.pay*0.009},ws0=w.np+w.hi+w.lt+w.ei,xi=Number($('xins').value)||0,xt=$('xtax').value===''?null:Number($('xtax').value),ws=xi||ws0;
+ const T=taxAnn(b.pay*13,w.np*12,(w.hi+w.lt+w.ei)*12,dep,kid),itx=xt!==null?xt:Math.floor(T.tax/12/10)*10,ltx=Math.floor(itx*0.1/10)*10,net=b.pay-ws-itx-ltx;
+ const tot=b.pay+I.sum,nat=NAT[t],add=Math.max(0,tot-nat),pre=Number($('pre').value)||0,nw=!!(jd&&jd>=new Date(2024,8,1)),comp=nw?0:Math.max(0,pre-b.pay);
+ const end=new Date(ref.getFullYear(),ref.getMonth()+1,0),days=jd?Math.round((end-jd)/864e5)+1:0,sev=(!rep&&jd&&days>=365)?(b.pay+b.pay/12)*days/365:0;
+ const nl=I.nl.slice();if(age===null)nl.push('생년월일을 넣지 않아 근로자 공제는 만 40세 기준으로 계산했어요.');
+ if(bd){const L=j?65:60,li=limitInfo(bd,L);if(ref>=li.stop)nl.unshift('⚠️ 지급 상한 연령(만 '+L+'세)을 넘어 '+fmtD(li.stop)+'부터 인건비 보조금 교부가 중지돼요. 호봉제 적용 제외 대상입니다(붙임 2 p.10).');else if((li.stop-ref)/864e5<=730)nl.unshift('만 '+L+'세 지급 상한에 가까워요. '+fmtD(li.stop)+'부터 인건비 보조금 교부가 중지돼요(붙임 2 p.10).')}
+ const tb=(rows)=>'<table>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td style="text-align:right;white-space:nowrap">'+r[1]+'</td></tr>').join('')+'</table>';
+ const R1=[['기본급(월 지급액)',K(b.pay)],...(xi?[['근로자 4대보험(명세서 값)',K(xi)]]:[['국민연금(근로자 4.75%)',K(w.np)],['건강보험(근로자 3.595%)',K(w.hi)],['장기요양(근로자 절반)',K(w.lt)],['고용보험(근로자 0.9%)',K(w.ei)]]),['소득세('+(xt!==null?'명세서 값':'월 평균 추정')+')',K(itx)],['지방소득세(소득세의 10%)',K(ltx)],['월 실수령액(추정)',K(net)],['명절휴가비(연 기본급 100%, 상·하반기 각 50%)',K(b.pay/2)+' ×2회 (세전)']];
+ const R2=[['기준표 기준액',K(b.base)],[(j?'92%':'96%')+' 적용액',K(b.r)],['고정급제 기본급(하한)',K(b.fx)],...I.rows,['호봉제 총 급여액(추정)',K(tot)],['국비 인건비 지원기준액(2026)',K(nat)],['기본급 추가분(시·구비) = 총 급여액 − 지원기준액',K(add)],['보전수당(월) = 도입 전 보수액 − 기본급',pre?(nw?'2024.9.1. 이후 입사자는 제외':K(comp)):'도입 전 보수액 미입력']];
+ $('pout').innerHTML=`<div class='ban ok plain'><b>${h}호봉${h===18?' 이상':''} · 월 실수령액 ${K(net)}</b><p>${j?'시설장':'생활복지사'} 기준 추정치예요. 세전 월 기본급은 ${K(b.pay)}입니다.${b.r<b.fx?' 적용액이 고정급보다 낮아 고정급제 기본급이 적용돼요.':''}</p></div>
+<div class='card'><h2>💰 내 월급</h2>${tb(R1)}<p class='small'>소득세는 근로소득공제·인적공제(본인+부양가족 1인당 150만원)·4대보험료 공제·근로소득세액공제·표준세액공제(13만원)를 반영해 연 소득(월 기본급×13, 명절휴가비 포함)으로 환산한 추정치예요. 간이세액표의 실제 원천징수액이나 연말정산 결과와 다를 수 있어요.</p></div>
+<div class='card'><h2>🧓 퇴직금</h2>${tb([['재직일수(입사일~기준월 말일)',jd?days.toLocaleString('ko-KR')+'일':'입사일 미입력'],['지금 퇴직하면 퇴직금(추정)',rep?'지급 불가(대표자 겸 시설장)':!jd?'입사일을 넣어 주세요':days<365?'계속근로 1년 미만은 지급 제외':K(sev)],['월 퇴직적립금(사업주 부담)',K(rep?0:b.pay/12)]])}<p class='small'>퇴직금 = 1일 평균임금×30일×(재직일수/365)를 월 기본급과 명절휴가비 월평균으로 근사했어요. 퇴직소득세는 반영하지 않았고, 주 15시간 미만 근로자·동거 친족만 쓰는 시설 종사자도 제외돼요(지침 p.6).</p></div>
+<div class='card'><h2>🏢 기관(보조금) 부담</h2>${tb(R2)}<ul class='nt'>${nl.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div class='cite'><b>광주 호봉제 운영지침(안) p.2~6, 붙임1 p.9 · 사업안내 p.115</b>기본급은 호봉기준표, 총 급여액은 기본급에 4대보험 기관부담금과 퇴직적립금을 더한 금액이에요. 기본급 추가분은 총 급여액에서 국비 인건비 지원기준액을 뺀 금액을 시·구비로 지원합니다.</div><p class='small'>적용 요율(2026): 국민연금 9.5% · 건강보험 7.19% · 장기요양 건강보험료의 13.14% · 고용보험 실업급여 1.8%(노사 각 0.9%) + 고용안정·직능개발 0.25%(사업주, 150인 미만) · 산재보험 업종별. 보험료 절사와 국민연금 상·하한은 반영하지 않은 추정치이며, 사회보험료는 과세 발생 금액만 지원해요(p.5).</p></div>`};
+
+function tab(n){[1,2,3,4,5].forEach(k=>$('t'+k).classList.toggle('on',n===k));$('home').hidden=n!==1;$('pay').hidden=n!==2;$('set').hidden=n!==3;$('kb').hidden=n!==4;$('adm').hidden=n!==5;$('res').hidden=true;if(n===5)admInit();window.scrollTo(0,0)}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);$('t5').onclick=()=>tab(5);
+let LAST={},PIC=null,SAM=null,ORIG=1,SF=[],SR=[];
+function insur(b,age,j,n65,rep){const san=(Number($('san').value)||0)/100;
+ if(age===null){const e=b*0.1955;return{sum:e,rows:[['4대보험·퇴직적립금(생년월일 미입력: 사업안내 기준 기본급의 19.55%)',K(e)]],nl:['생년월일을 넣으면 4대보험을 항목별로 계산해요.']}}
+ const pen=(age>=18&&age<60)?b*0.0475:0,hi=b*0.03595,lt=b*0.0719*0.1314/2,ei=rep?0:b*0.0025+(n65?0:b*0.009),ac=rep?0:b*san,sv=rep?0:b/12;
+ const sum=pen+hi+lt+ei+ac+sv;
+ const rows=[['국민연금(사업주 4.75%)',K(pen)],['건강보험(사업주 3.595%)',K(hi)],['장기요양(건강보험료의 13.14%, 사업주 절반)',K(lt)],['고용보험(실업급여 0.9% + 고용안정·직능개발 0.25%)',K(ei)],['산재보험(전액 사업주, '+(san*100).toFixed(3)+'%)',K(ac)],['퇴직적립금(월 보수의 1/12)',K(sv)],['사업주 부담 4대보험·퇴직적립금 합계',K(sum)]];
+ const nl=[];if(age>=60)nl.push('만 60세 이상은 국민연금 의무가입 대상이 아니라 0원으로 계산했어요.');
+ if(n65)nl.push('65세 이후 신규 입사자라 실업급여 보험료(0.9%)를 빼고 고용안정·직능개발 0.25%만 계산했어요.');
+ else if(age>=65)nl.push('65세 전부터 근무한 것으로 보고 실업급여 보험료를 계속 내는 것으로 계산했어요.');
+ if(rep)nl.push('대표자 겸 시설장은 산재·고용보험 가입과 퇴직적립금 지급이 안 돼서 0원으로 계산했어요(호봉제 지침 p.5~6).');
+ nl.push('근로자 10명 미만 사업장의 월평균보수 270만원 미만 신규 가입자는 고용보험·국민연금 보험료의 80%를 최대 36개월 지원받는 두리누리 가입 대상이에요(지침 p.5).');
+ return{sum,rows,nl}}
+
+function fkOf(f){return f==='e'?'e':f==='a'?'n':(PR[f][2]['균']?'n':'l')}
+function vq(r,f,a){const k=fkOf(f);let v=r.f[k][0];const P=(f==='a'||f==='e')?null:PR[f];if(r.lim&&a&&a>=r.lim&&k==='n')v='x';if(P&&P[5]&&r.t!=='인')v='x';return v}
+(async()=>{try{const s=await window.claude.use('sample');const l=s&&await s.limits();if(s)SAM=s;if(l&&l.images){PIC=s;$('pbox').hidden=false}}catch(e){}})();
+function renderPic(d,f){d=d||{};const its=(Array.isArray(d.items)?d.items:[]).slice(0,12),iss=(Array.isArray(d.issues)?d.issues:[]).slice(0,5).map(String);const sm=its.reduce((a,x)=>a+(Number(x.amount)||0),0),tot=Number(d.total)||0;
+ if(tot&&sm&&Math.abs(sm-tot)>1)iss.push('품목 금액 합계('+K(sm)+')와 합계('+K(tot)+')가 달라요. 사진을 다시 확인해 주세요.');
+ {const ea=Number($('amt').value)||0;if(ea&&tot&&ea!==tot)iss.push('입력한 금액('+K(ea)+')과 증빙 합계('+K(tot)+')가 달라요. 장부 금액과 증빙은 일치해야 해요.')}
+ let h='<p style="margin:0"><b>'+esc(d.doc||'증빙')+'</b>'+(d.vendor?' · '+esc(d.vendor):'')+(d.date?' · '+esc(d.date):'')+(tot?' · 합계 '+K(tot):'')+'</p>';
+ if(iss.length)h+="<ul class='nt'>"+iss.map(x=>'<li>⚠️ '+esc(x)+'</li>').join('')+'</ul>';
+ h+=its.length?'<p class="small">항목을 누르면 자세한 확인 결과가 나와요.</p><div class="chips" style="flex-wrap:wrap">'+its.map((x,i)=>{const r=RULES[x.rule],a=Number(x.amount)||0;return '<button class="chip" data-i="'+i+'">'+(r?V[vq(r,f,a)][1]:'⚪')+' '+esc(x.name||'품목')+(a?' '+a.toLocaleString('ko-KR')+'원':'')+'</button>'}).join('')+'</div>':'<p class="small">읽을 수 있는 품목이 없어요. 더 선명하게 다시 찍어 주세요.</p>';
+ $('pres').innerHTML='<div class="pr">'+h+'</div>';
+ $('pres').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=its[b.dataset.i],r=RULES[x.rule],a=Number(x.amount)||0,fd=$('fund').value;LAST={t:x.name||'',amt:a,fund:fd};ORIG=1;trk(r,x.name||'',a,fd);r?show(r,[],fd,a):none(x.name||'품목');$('home').hidden=true;$('res').hidden=false;window.scrollTo(0,0)})}
+$('pic').onchange=async()=>{const file=$('pic').files[0];if(!file||!PIC)return;if(!$('fund').value){$('fmsg').textContent='보조사업명을 먼저 선택해 주세요.';$('fund').focus();$('pic').value='';return}const out=$('pres');
+ out.innerHTML='<div class="pr"><p class="small" style="margin:0">사진을 읽는 중이에요…</p></div>';
+ const list=RULES.map((r,i)=>i+': '+r.n+' ('+r.k.slice(0,8).map(x=>x.replace(/^=/,'')).join(', ')+')').join('\n');
+ const pr='영수증, 카드전표, 세금계산서, 견적서, 구입할 물품 사진 중 하나가 올라왔어. 사진에 실제로 보이는 내용만 읽어서 JSON으로 정리해 줘. 안 보이는 값은 추측하지 말고 빈 문자열이나 null로 둬. 가능·불가 판정은 하지 말고 읽기와 분류만 해. 각 품목을 아래 분류표 번호 중 가장 알맞은 것에 연결하고, 맞는 것이 없으면 -1로 해. 카드번호·주민번호 같은 개인정보는 결과에 적지 마.\n분류표:\n'+list+'\n답은 JSON 하나만: {"doc":"영수증|카드전표|세금계산서|견적서|물품사진|기타","vendor":"","date":"YYYY-MM-DD 또는 빈 문자열","total":null,"items":[{"name":"품목명","amount":null,"rule":-1}],"issues":["증빙 문서 자체의 문제만 짧게(날짜·상호·사업자번호가 안 보임, 간이영수증, 글씨 흐림 등)"]}';
+ try{renderPic(await PIC.json(pr,{images:file}),$('fund').value)}catch(e){const m={not_granted:'Claude 사용을 허용해야 사진 확인을 쓸 수 있어요.',rate_limited:'잠시 후 다시 시도해 주세요.',image_rejected:'사진을 읽을 수 없어요. 다른 사진으로 시도해 주세요.',invalid_json:'사진 내용을 정리하지 못했어요. 더 선명하게 다시 찍어 주세요.'};out.innerHTML='<div class="pr"><p class="small" style="margin:0">'+(m[e&&e.code]||'사진 확인에 실패했어요. 잠시 후 다시 해 주세요.')+'</p></div>'}
+ $('pic').value=''};
+const RISK=`<details class="card"><summary>⚠️ 점검에서 자주 걸리는 부분</summary><ul class="nt"><li>가족·친인척이 운영하는 업체와 거래하지 않았나요?</li><li>근무 실적이 없는 인건비·수당 지급은 없나요?</li><li>견적서·계약서·거래명세서가 문서로 남아 있나요?</li></ul><p class="small">참고: 기획재정부는 2024년 e나라도움 점검에서 거래계약 과정의 부정과 가족 간 거래가 적발 금액의 87.4%를 차지했다고 밝혔습니다. 국고보조금 전반의 점검 경향이며 법령 조항은 아닙니다.</p></details>`;
+function fb(s,done){const t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();ok?done():prompt('복사가 막혀 있어요. 아래 내용을 직접 복사해 주세요.',s)}
+function cpy(s,b){const done=()=>{const o=b.textContent;b.textContent='✅ 복사됐어요';setTimeout(()=>{b.textContent=o},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,()=>fb(s,done))}else fb(s,done)}
+function rec(t){try{let a=JSON.parse(localStorage.getItem('rc')||'[]').filter(x=>x!==t);a.unshift(t);localStorage.setItem('rc',JSON.stringify(a.slice(0,5)))}catch(e){}}
+try{localStorage.removeItem('rc')}catch(e){}
+function rec(){}function showRec(){return;let a=[];try{a=JSON.parse(localStorage.getItem('rc')||'[]')}catch(e){}const r=$('rcn');r.innerHTML=a.length?'<span class="small">최근</span>'+a.map(x=>`<button class="chip" data-r="${esc(x)}">🕘 ${esc(x)}</button>`).join(''):'';r.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(!pick(b.dataset.r)){cs.value='';qs.value=b.dataset.r;fillItm()}$('go').click()})}
+showRec();
+const LX='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',LP='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',LW='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',LD={};
+function loadJS(u){return LD[u]||(LD[u]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>no(new Error('lib'));document.head.appendChild(e)}))}
+$('sfund').innerHTML=sel.innerHTML;$('sfund').value=sel.value;$('smo').value=ym();
+const SLIST=()=>RULES.map((r,i)=>i+': '+r.n+' ('+r.k.slice(0,8).map(x=>x.replace(/^=/,'')).join(', ')+')').join('\n');
+const SJ='{"date":"YYYY-MM-DD 또는 빈 문자열","vendor":"","items":[{"name":"적요 또는 품목명","amount":null,"rule":-1}],"issues":["증빙 자체의 문제만 짧게(날짜·상호 안 보임, 간이영수증, 글씨 흐림 등)"]}';
+const SCOMMON='안 보이는 값은 추측하지 말고 빈 문자열이나 null로 둬. 가능·불가 판정은 하지 말고 읽기와 분류만 해. 각 지출을 분류표 번호에 연결하고 맞는 게 없으면 -1로 해. 카드번호·주민번호 같은 개인정보는 적지 마.\n분류표:\n';
+function sflist(){$('sfl').innerHTML=SF.map((f,i)=>'<button class="chip" data-x="'+i+'">'+esc(f.name)+' ✕</button>').join('');$('sfl').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{SF.splice(b.dataset.x,1);sflist()});$('sgo').disabled=!SF.length}
+$('sfile').onchange=()=>{SF=SF.concat([...$('sfile').files]).slice(0,10);$('sfile').value='';sflist()};
+function nz(items,src,date,vendor,issues){return{rows:(Array.isArray(items)?items:[]).map(x=>({d:String(x.date||date||''),v:String(x.vendor||vendor||''),n:String(x.name||'품목'),a:Number(x.amount)||0,r:(RULES[x.rule]?Number(x.rule):-1),s:src})),iss:(Array.isArray(issues)?issues:[]).slice(0,4).map(i=>src+': '+i)}}
+async function readFile(f){const n=f.name.toLowerCase();
+ if((f.type||'').startsWith('image/')){if(!PIC)throw new Error('noimg');const d=await SAM.json('영수증, 카드전표, 세금계산서, 거래명세서 같은 지출 증빙 사진이야. 사진에 실제로 보이는 내용만 읽어서 JSON으로 정리해 줘. '+SCOMMON+SLIST()+'\n답은 JSON 하나만: '+SJ,{images:f});return nz(d.items,f.name,d.date,d.vendor,d.issues)}
+ let t='';
+ if(/\.csv$/.test(n)){const bf=await f.arrayBuffer();let c=new TextDecoder('utf-8').decode(bf);if(c.includes('\ufffd'))c=new TextDecoder('euc-kr').decode(bf);t=c.replace(/\r/g,'')}
+ else if(/\.(xlsx|xls)$/.test(n)){await loadJS(LX);const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});wb.SheetNames.slice(0,3).forEach(sn=>{XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:false,blankrows:false,dateNF:'yyyy-mm-dd'}).forEach(r=>{const l=r.map(c=>String(c==null?'':c).trim()).filter(Boolean).join(' | ');if(l)t+=l+'\n'})})}
+ else if(/\.pdf$/.test(n)){await loadJS(LP);pdfjsLib.GlobalWorkerOptions.workerSrc=LW;const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;for(let p=1;p<=Math.min(pdf.numPages,12);p++){const c=await(await pdf.getPage(p)).getTextContent();t+=c.items.map(i=>i.str+(i.hasEOL?'\n':' ')).join('')+'\n'}}
+ else throw new Error('type');
+ if(t.replace(/\s/g,'').length<20)throw new Error('empty');
+ const L=t.split('\n').filter(x=>x.trim()),out=[];
+ for(let i=0;i<Math.min(L.length,240);i+=80){const d=await SAM.json('아래는 지역아동센터 월별 보조금 지출내역(엑셀 또는 PDF에서 읽은 글자)이야. 지출 한 건씩 정리해 줘. 머리글·합계·소계·빈 줄은 제외해. '+SCOMMON+SLIST()+'\n표:\n'+L.slice(i,i+80).join('\n')+'\n답은 JSON 하나만: '+SJ);if(d&&Array.isArray(d.items))out.push(...d.items)}
+ return nz(out,f.name,'','',L.length>240?['줄이 많아 앞 240줄만 읽었어요']:[])}
+const VO={x:0,c:1,u:2,o:3},VI={o:'🟢',x:'🔴',c:'🟡',u:'⚪'},VL={o:'적정',x:'부적정',c:'조건 확인',u:'분류 불가'},VC={o:'ok',x:'no',c:'chk',u:'uk'};
+function drawTbl(f){$('stb').innerHTML='<tr><th>날짜</th><th>내용</th><th style="text-align:right">금액</th><th></th></tr>'+SR.map((r,i)=>[r,i]).filter(([r])=>!f||r.v===f).slice(0,150).map(([r,i])=>'<tr data-i="'+i+'"><td>'+esc(r.d.slice(5)||'-')+'</td><td>'+esc(r.n)+'<br><span class="small">'+esc(r.s)+(r.v==='u'?' · 분류 불가':'')+(r.fl.length?' · ⚠️ '+esc(r.fl.join(', ')):'')+'</span></td><td style="text-align:right;white-space:nowrap">'+(r.a?r.a.toLocaleString('ko-KR'):'-')+'</td><td>'+VI[r.v]+'</td></tr>').join('');
+ $('stb').querySelectorAll('tr[data-i]').forEach(tr=>tr.onclick=()=>{const r=SR[tr.dataset.i],fd=$('sfund').value,rule=RULES[r.r];LAST={t:r.n,amt:r.a,fund:fd};ORIG=3;trk(rule,r.n,r.a,fd);rule?show(rule,[],fd,r.a):none(r.n);$('set').hidden=true;$('res').hidden=false;window.scrollTo(0,0)})}
+function renderSet(rows,iss,mo){
+ const f=$('sfund').value,P=PR[f],pn=P?P[0]+' ▸ '+P[1]:'후원금·전입금 등',seen={};
+ rows.forEach(r=>{const rule=RULES[r.r];r.v=rule?vq(rule,f,r.a):'u';const k=r.d+'|'+r.a+'|'+r.n;r.fl=[];if(r.a&&seen[k])r.fl.push('중복 의심');seen[k]=1;if(!r.d)r.fl.push('날짜 없음');else if(mo&&r.d.slice(0,7)!==mo)r.fl.push('정산월 아님');if(rule&&P&&((P[3]==='인'&&rule.t!=='인')||(P[3]==='운'&&rule.t==='인')))r.fl.push('인건비·운영비 구분 확인')});
+ rows.sort((a,b)=>VO[a.v]-VO[b.v]);SR=rows;
+ if(!rows.length){$('sout').innerHTML='<div class="card"><p>읽을 수 있는 지출이 없었어요.</p>'+(iss.length?'<ul class="nt">'+iss.map(x=>'<li>⚠️ '+esc(x)+'</li>').join('')+'</ul>':'')+'</div>';return}
+ const g=k=>rows.filter(r=>r.v===k),am=a=>a.reduce((s,r)=>s+r.a,0),tot=am(rows),st=Number($('stot').value)||0;
+ const cd=k=>'<div class="sc '+VC[k]+'"><span>'+VI[k]+' '+VL[k]+'</span><b>'+g(k).length+'건</b><span>'+K(am(g(k)))+'</span></div>';
+ let h='<div class="card"><h2>📊 이번 달 점검 결과</h2><p class="small" style="margin:0 0 10px">'+esc(mo||'')+' · '+esc(pn)+' · 읽은 지출 '+rows.length+'건, 합계 '+K(tot)+'</p><div class="fl">'+['o','c','x','u'].map(cd).join('')+'</div>';
+ if(st&&Math.abs(st-tot)>1)h+='<p class="small">⚠️ 정산보고서 총액('+K(st)+')과 증빙으로 읽은 금액('+K(tot)+')이 '+K(Math.abs(st-tot))+' 차이 나요. '+(st>tot?'증빙이 빠진 지출이 없는지 확인하세요.':'정산보고서에 없는 지출이 섞여 있는지 확인하세요.')+'</p>';
+ if(iss.length)h+='<ul class="nt">'+iss.map(x=>'<li>⚠️ '+esc(x)+'</li>').join('')+'</ul>';
+ h+='<div class="chips">'+[['','전체'],['x','🔴'],['c','🟡'],['u','⚪'],['o','🟢']].map(a=>'<button class="chip" data-f="'+a[0]+'">'+a[1]+'</button>').join('')+'<button class="chip" id="scp">📋 점검 결과 복사</button><button class="chip" id="sap">📊 집행 현황에 반영</button></div><p class="small" style="margin:8px 0 0">지출을 누르면 자세한 판정과 근거가 나와요.</p><div style="overflow-x:auto"><table id="stb"></table></div></div>';
+ $('sout').innerHTML=h;drawTbl('');track({k:'s',f:pn,mo:mo||'',n:rows.length,vc:{o:g('o').length,c:g('c').length,x:g('x').length,u:g('u').length},un:g('u').slice(0,8).map(r=>r.n.slice(0,30))});
+ $('sout').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>drawTbl(b.dataset.f));
+ const bad=rows.filter(r=>r.v!=='o');
+ const sm='[월별 정산 점검]\n- 정산월: '+mo+'\n- 보조사업: '+pn+'\n- 읽은 지출: '+rows.length+'건 / '+K(tot)+'\n'+['o','c','x','u'].map(k=>'- '+VL[k]+': '+g(k).length+'건 / '+K(am(g(k)))).join('\n')+(bad.length?'\n\n[확인이 필요한 지출]\n'+bad.slice(0,30).map(r=>'· '+(r.d||'날짜 없음')+' '+r.n+' '+(r.a?r.a.toLocaleString('ko-KR')+'원':'')+' → '+VL[r.v]+(r.fl.length?' ('+r.fl.join(', ')+')':'')).join('\n'):'')+(iss.length?'\n\n[증빙 확인 사항]\n'+iss.map(x=>'· '+x).join('\n'):'')+'\n\n※ 참고용 점검 결과이며 최종 판단은 관할 지자체 확인이 필요합니다.';
+ $('scp').onclick=()=>cpy(sm,$('scp'));$('sap').onclick=()=>gapply(rows,f,mo)}
+const EM={not_granted:'Claude 사용을 허용해야 읽을 수 있어요.',rate_limited:'잠시 후 다시 시도해 주세요.',image_rejected:'사진을 읽을 수 없어요.',invalid_json:'내용을 정리하지 못했어요. 더 선명한 파일로 다시 올려 주세요.',lib:'파일 읽기 도구를 불러오지 못했어요. 사진으로 올려 주세요.',empty:'글자를 찾지 못했어요. 스캔본이면 사진으로 올려 주세요.',type:'지원하지 않는 파일이에요.',noimg:'이 화면에서는 사진을 읽을 수 없어요.'};
+$('sgo').onclick=async()=>{const f=$('sfund').value,m=$('smsg');m.textContent='';if(!f){m.textContent='보조사업명을 먼저 선택해 주세요.';$('sfund').focus();return}if(!SAM){m.textContent='이 기능은 Claude 사용을 지원하는 화면에서만 쓸 수 있어요.';return}
+ $('sgo').disabled=true;let rows=[],iss=[];
+ for(let i=0;i<SF.length;i++){$('sout').innerHTML='<div class="pr"><p class="small" style="margin:0">'+(i+1)+'/'+SF.length+' 읽는 중… '+esc(SF[i].name)+'</p></div>';try{const r=await readFile(SF[i]);rows=rows.concat(r.rows);iss=iss.concat(r.iss)}catch(e){iss.push(SF[i].name+': '+(EM[e&&e.code]||EM[e&&e.message]||'읽지 못했어요.'))}}
+ $('sgo').disabled=!SF.length;renderSet(rows,iss,$('smo').value)};
+
+function segTo(n){$('sv1').hidden=n!==1;$('sv2').hidden=n!==2;$('sg1').classList.toggle('on',n===1);$('sg2').classList.toggle('on',n===2)}
+$('sg1').onclick=()=>segTo(1);$('sg2').onclick=()=>{segTo(2);gdraw()};
+const GN=()=>Array.from({length:12},()=>[0,0]);
+let GS={};try{GS=JSON.parse(localStorage.getItem('gl')||'{}')}catch(e){}
+function gsave(){try{localStorage.setItem('gl',JSON.stringify(GS))}catch(e){}}
+$('gf').innerHTML=sel.innerHTML;$('gf').value=sel.value;{const y=new Date().getFullYear();$('gy').innerHTML=[y-1,y,y+1].map(v=>'<option'+(v===y?' selected':'')+'>'+v+'</option>').join('')}
+function gcur(){const f=$('gf').value;if(!f)return null;const k=f+'|'+$('gy').value;return GS[k]||(GS[k]={b:0,m:GN()})}
+function gsum(){const c=gcur();if(!c)return;let g=0,e=0;c.m.forEach((r,i)=>{g+=r[0];e+=r[1];const d=r[0]-r[1],x=$('gr'+i);if(x){x.textContent=(r[0]||r[1])?d.toLocaleString('ko-KR'):'-';x.style.color=d<0?'var(--no)':''}});
+ const b=c.b||g,rt=b?Math.round(e/b*1000)/10:0,w=[];
+ if(c.b&&g&&c.b!==g)w.push('월별 교부액 합계('+K(g)+')가 연간 예산('+K(c.b)+')과 달라요.');
+ c.m.forEach((r,i)=>{if(r[0]&&r[1]>r[0])w.push((i+1)+'월 집행액이 교부액보다 커요.')});
+ const cd=(k,t,v)=>'<div class="sc '+k+'"><span>'+t+'</span><b style="font-size:16px">'+K(v)+'</b></div>';
+ $('gs').innerHTML='<div class="fl">'+cd('uk','연간 예산',b)+cd('chk','누적 집행',e)+cd('ok','집행 잔액',b-e)+'</div><div class="bar"><i style="width:'+Math.min(100,rt)+'%"></i></div><p class="small" style="margin:0">집행률 '+rt+'% · 집행잔액과 이자는 사업 완료 후 반납해야 해요(교부조건).</p>'+(w.length?'<ul class="nt">'+w.map(x=>'<li>⚠️ '+esc(x)+'</li>').join('')+'</ul>':'')}
+function gdraw(){const c=gcur();if(!c){$('gt').innerHTML='';$('gs').innerHTML='<p class="small">보조사업명을 선택하면 월별 현황을 관리할 수 있어요.</p>';return}
+ $('gb').value=c.b||'';
+ $('gt').innerHTML='<tr><th>월</th><th>교부액</th><th>집행액</th><th style="text-align:right">잔액</th></tr>'+c.m.map((r,i)=>'<tr><td>'+(i+1)+'월</td>'+[0,1].map(j=>'<td><input data-g="'+i+'-'+j+'" type="number" inputmode="numeric" value="'+(r[j]||'')+'"></td>').join('')+'<td id="gr'+i+'" style="text-align:right;white-space:nowrap"></td></tr>').join('');gsum()}
+$('gt').oninput=e=>{const d=e.target.dataset.g;if(!d)return;const p=d.split('-'),c=gcur();c.m[p[0]][p[1]]=Number(e.target.value)||0;gsave();gsum()};
+$('gb').oninput=()=>{const c=gcur();if(!c)return;c.b=Number($('gb').value)||0;gsave();gsum()};
+$('gf').onchange=gdraw;$('gy').onchange=gdraw;
+$('gcp').onclick=()=>{const c=gcur();if(!c)return;cpy($('gf').selectedOptions[0].text+' '+$('gy').value+'년\n월\t교부액\t집행액\t잔액\n'+c.m.map((r,i)=>(i+1)+'월\t'+r[0]+'\t'+r[1]+'\t'+(r[0]-r[1])).join('\n'),$('gcp'))};
+$('grs').onclick=()=>{const b=$('grs');if(b.dataset.s){const c=gcur();if(c){c.b=0;c.m=GN();gsave();gdraw()}delete b.dataset.s;b.textContent='🗑 이 사업 초기화';return}b.dataset.s='1';b.textContent='정말 지울까요? 한 번 더 누르세요';setTimeout(()=>{delete b.dataset.s;b.textContent='🗑 이 사업 초기화'},3000)};
+function gapply(rows,f,mo){const ok=rows.filter(r=>r.v!=='x').reduce((s,r)=>s+r.a,0),p=(mo||ym()).split('-'),k=f+'|'+p[0];const c=GS[k]||(GS[k]={b:0,m:GN()});c.m[Number(p[1])-1][1]=ok;gsave();$('gf').value=f;if(![...$('gy').options].some(o=>o.value===p[0]))$('gy').insertAdjacentHTML('beforeend','<option>'+p[0]+'</option>');$('gy').value=p[0];tab(3);segTo(2);gdraw()}
+let KF='';
+function drawKb(){const q=$('kq').value.replace(/\s/g,'');const L=RULES.map((r,i)=>({r,i,v:vq(r,'a',0)})).filter(o=>(!KF||o.v===KF)&&(!q||(o.r.n+o.r.k.join('')).replace(/[\s=]/g,'').includes(q)));
+ $('kbl').innerHTML=L.length?L.map(o=>'<button class="case" data-i="'+o.i+'"><span class="cv '+VC[o.v]+'">'+VI[o.v]+'</span><span><b>'+esc(o.r.n)+'</b><br><span class="small">'+esc(o.r.why.split('. ')[0].replace(/\.$/,''))+'.</span></span></button>').join(''):'<p class="small">찾는 사례가 없어요. 보조금 체크 탭에서 직접 입력해 보세요.</p>';
+ $('kbl').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const r=RULES[b.dataset.i];LAST={t:r.n,amt:0,fund:'a'};ORIG=4;track({k:'k',r:r.n});show(r,[],'a',0);$('kb').hidden=true;$('res').hidden=false;window.scrollTo(0,0)});
+ $('kf').querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('sel',b.dataset.k===KF))}
+$('kf').innerHTML=[['','전체'],['x','🔴 불가'],['c','🟡 조건'],['o','🟢 가능']].map(a=>'<button class="chip" data-k="'+a[0]+'">'+a[1]+'</button>').join('');
+$('kf').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{KF=b.dataset.k;drawKb()});
+$('kq').oninput=drawKb;drawKb();
+$('t4').onclick=()=>tab(4);
+
+let DB=null,USR=null,UID=null,LGW=false,ME=[],LQ=Promise.resolve(),AD=[],ADS=false,ADF='',ADP=0;
+const lgv=()=>{try{return localStorage.getItem('lg')}catch(e){return null}};
+function lgui(){const on=lgv()==='1';$('lgc').hidden=!(LGW&&lgv()===null);$('lgs').hidden=!LGW;$('lgt').textContent=on?'지금은 켜져 있어요. 확인한 지출 내용과 판정 결과가 관리자에게 전달돼요.':'지금은 꺼져 있어요. 아무것도 전달되지 않아요.';$('lgb').textContent=on?'전달 끄기':'전달 켜기'}
+function lgset(v){try{localStorage.setItem('lg',v)}catch(e){}lgui()}
+$('lgy').onclick=()=>lgset('1');$('lgn').onclick=()=>lgset('0');$('lgb').onclick=()=>lgset(lgv()==='1'?'0':'1');
+function track(ev){if(!LGW||lgv()!=='1')return;ev.ts=Date.now();ME.push(ev);if(ME.length>120)ME=ME.slice(-120);LQ=LQ.then(()=>DB.doc('logs/'+UID).set({e:ME,u:ev.ts})).catch(e=>{if(e&&e.code==='invalid_argument')LGW=false})}
+function fname(f){if(f==='e')return '후원금·전입금 등';return PR[f]?PR[f][0]+' ▸ '+PR[f][1]:'미선택'}
+function trk(rule,t,amt,f){track({k:'c',t:String(t).slice(0,80),f:fname(f),a:amt||0,r:rule?rule.n:'',cg:rule?(RCAT[rule.n]||''):'',q:qs.value.trim().slice(0,80),v:rule?vq(rule,f,amt):'u'})}
+(async()=>{try{if(!(window.claude&&window.claude.use))return;USR=await window.claude.use('user');DB=await window.claude.use('db');
+ if(USR){UID=await USR.id();const w=await USR.can('data.write');LGW=!!(DB&&UID)&&w!==false;if(await USR.canEdit())$('t5').hidden=false;if(await USR.isOwner())$('adx').hidden=false}
+ if(LGW){try{const d=await DB.doc('logs/'+UID).get();if(d.exists)ME=d.data().e||[]}catch(e){}}
+ lgui()}catch(e){}})();
+const AV={o:'🟢',c:'🟡',x:'🔴',u:'⚪'},pad=n=>String(n).padStart(2,'0'),fmtT=ts=>{const d=new Date(ts);return pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+function topN(L,fn,n){const m={};L.forEach(e=>{const k=fn(e);if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n)}
+function admL(){const t0=ADP?Date.now()-ADP*864e5:0;return AD.filter(e=>e.ts>=t0)}
+function admDraw(){const L=admL(),C=L.filter(e=>e.k==='c'),S=L.filter(e=>e.k==='s'),Pp=L.filter(e=>e.k==='p');
+ if(!AD.length){$('adc').innerHTML='<div class="card"><p class="small" style="margin:0">아직 기록이 없어요. 사용자가 “개선에 도움 주기”에 동의해야 기록이 쌓이고, 링크로만 보는 사용자는 기록되지 않아요.</p></div>';$('adt').innerHTML='';return}
+ const vc=k=>C.filter(e=>e.v===k).length,cd=(c,t,v)=>'<div class="sc '+c+'"><span>'+t+'</span><b>'+v+'</b></div>';
+ let h='<div class="card"><h2>📊 이용 현황</h2><div class="fl">'+cd('uk','지출 확인',C.length+'건')+cd('uk','사용자',new Set(L.map(e=>e.uid)).size+'명')+cd('uk','정산 점검',S.length+'회')+cd('uk','급여 계산',Pp.length+'회')+'</div><div class="fl">'+['o','c','x','u'].map(k=>cd(VC[k],VI[k]+' '+VL[k],vc(k)+'건')).join('')+'</div></div>';
+ const un=topN(C.filter(e=>e.v==='u'),e=>(e.t||'').trim().toLowerCase(),15);
+ h+='<div class="card"><h2>⚪ 분류 못 한 입력 (규칙 추가 후보)</h2>'+(un.length?'<table>'+un.map(a=>'<tr><td>'+esc(a[0])+'</td><td style="text-align:right">'+a[1]+'회</td></tr>').join('')+'</table><div class="chips" style="margin-top:10px"><button class="chip" id="adcu">📋 후보 복사</button></div>':'<p class="small" style="margin:0">아직 없어요.</p>')+'</div>';
+ const tr=topN(C,e=>e.r,8),tf=topN(C,e=>e.f,6),tc=topN(C,e=>e.cg,6);
+ h+='<div class="card"><h2>🔥 자주 확인한 지출</h2>'+(tr.length?'<table>'+tr.map(a=>'<tr><td>'+esc(a[0])+'</td><td style="text-align:right">'+a[1]+'회</td></tr>').join('')+'</table>':'<p class="small" style="margin:0">아직 없어요.</p>')+'<h2 style="margin-top:14px">🗂️ 분야별</h2>'+(tc.length?'<table>'+tc.map(a=>'<tr><td>'+esc(a[0])+'</td><td style="text-align:right">'+a[1]+'회</td></tr>').join('')+'</table>':'<p class="small" style="margin:0">아직 없어요.</p>')+'<h2 style="margin-top:14px">🏷️ 보조사업별</h2>'+(tf.length?'<table>'+tf.map(a=>'<tr><td>'+esc(a[0])+'</td><td style="text-align:right">'+a[1]+'회</td></tr>').join('')+'</table>':'<p class="small" style="margin:0">아직 없어요.</p>')+'</div>';
+ if(S.length)h+='<div class="card"><h2>🗓️ 최근 정산 점검</h2><table>'+S.slice(0,8).map(e=>'<tr><td>'+fmtT(e.ts)+' · '+esc(e.u)+'<br><span class="small">'+esc(e.f||'')+' · '+esc(e.mo||'')+' · '+e.n+'건 · 🟢'+e.vc.o+' 🟡'+e.vc.c+' 🔴'+e.vc.x+' ⚪'+e.vc.u+(e.un&&e.un.length?'<br>분류 불가: '+esc(e.un.join(', ')):'')+'</span></td></tr>').join('')+'</table></div>';
+ $('adc').innerHTML=h;if($('adcu'))$('adcu').onclick=()=>cpy(un.map(a=>a[0]+'\t'+a[1]).join('\n'),$('adcu'));admTbl()}
+function admTbl(){const q=($('adq').value||'').replace(/\s/g,'').toLowerCase(),R=admL().filter(e=>e.k==='c'&&(!ADF||e.v===ADF)&&(!q||((e.t||'')+(e.r||'')+(e.f||'')).replace(/\s/g,'').toLowerCase().includes(q)));
+ $('adt').innerHTML='<div class="card"><h2>📝 입력 기록</h2>'+(R.length?'<div style="overflow-x:auto"><table>'+R.slice(0,100).map(e=>'<tr><td>'+fmtT(e.ts)+'<br><span class="small">'+esc(e.u)+'</span></td><td>'+esc(e.t||'')+'<br><span class="small">'+esc(e.f||'')+(e.a?' · '+e.a.toLocaleString('ko-KR')+'원':'')+(e.r?' · '+esc(e.r):'')+'</span></td><td>'+AV[e.v]+'</td></tr>').join('')+'</table></div>'+(R.length>100?'<p class="small">최근 100건만 보여요 ('+R.length+'건 중)</p>':''):'<p class="small" style="margin:0">조건에 맞는 기록이 없어요.</p>')+'</div>'}
+function admInit(){if(ADS)return;if(!DB){$('adc').innerHTML='<div class="card"><p class="small" style="margin:0">이 화면에서는 기록을 불러올 수 없어요. 게시된 링크에서 로그인한 상태로 열어 주세요.</p></div>';return}
+ ADS=true;DB.collection('logs').onSnapshot(s=>{AD=[];s.docs.forEach(d=>{const x=d.data()||{};(x.e||[]).forEach(e=>AD.push(Object.assign({uid:d.id,u:'U-'+d.id.slice(-4)},e)))});AD.sort((a,b)=>b.ts-a.ts);admDraw()},()=>{$('adc').innerHTML='<div class="card"><p class="small" style="margin:0">기록을 불러오지 못했어요. 편집자 이상 권한으로 열었는지 확인해 주세요.</p></div>'})}
+$('adp').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ADP=Number(b.dataset.p);$('adp').querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('sel',x===b));admDraw()});
+$('adfl').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ADF=b.dataset.f;$('adfl').querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('sel',x===b));admTbl()});
+$('adq').oninput=admTbl;
+$('adall').onclick=()=>cpy('시각\t사용자\t보조사업\t입력\t분류\t판정\t금액\n'+admL().filter(e=>e.k==='c').map(e=>[fmtT(e.ts),e.u,e.f,e.t,e.r,VL[e.v],e.a].join('\t')).join('\n'),$('adall'));
+$('adx').onclick=async()=>{const b=$('adx');if(!b.dataset.s){b.dataset.s='1';b.textContent='정말 모두 지울까요? 한 번 더 누르세요';setTimeout(()=>{delete b.dataset.s;b.textContent='🗑 모든 기록 삭제'},3000);return}delete b.dataset.s;b.textContent='🗑 모든 기록 삭제';try{const s=await DB.collection('logs').get();await Promise.all(s.docs.map(d=>DB.doc('logs/'+d.id).delete()))}catch(e){}};
+
+$("go").onclick=()=>{const pr=rByN(is.value),w=qs.value.trim(),t=pr?pr.n:w;if(!t){alert("분야·항목을 고르거나 검색어를 적어 주세요.");(cs.value?is:qs).focus();return}if(!pr&&CAND.length){alert("검색된 항목 중에서 하나를 골라 주세요.");is.focus();return}if(!pr&&CALL){alert("고른 분야에는 없어요. 분야를 ‘전체 분야’로 바꿔 보세요.");cs.focus();return}if(!$("fund").value){$("fmsg").textContent="보조사업명을 먼저 선택해 주세요.";$("fund").focus();return}
+ const m=pr?[pr].concat((CAND.length>1?CAND:CAT.find(c=>c[0]===RCAT[pr.n])[1]).filter(n=>n!==pr.n).map(rByN)):[],amt=Number($("amt").value)||0;rec(t);showRec();LAST={t,amt,fund:$("fund").value};ORIG=1;trk(m[0],t,amt,$("fund").value);m.length?show(m[0],m.slice(1,4),$("fund").value,amt):none(t);
+ $("home").hidden=true;$("res").hidden=false;window.scrollTo(0,0)};
+$("back").onclick=()=>tab(ORIG);
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>

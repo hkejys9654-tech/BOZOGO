@@ -1,0 +1,16 @@
+{
+  "name": "보조GO · 지역아동센터 보조금 신호등",
+  "short_name": "보조GO",
+  "description": "지역아동센터 보조금, 써도 되는지 신호등으로 바로 확인",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F5F9",
+  "theme_color": "#F3F5F9",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
