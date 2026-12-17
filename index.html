@@ -166,6 +166,14 @@ input[type=month]::-webkit-date-and-time-value,input[type=date]::-webkit-date-an
 .srow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin:0 0 8px;border:0;border-radius:18px;font:inherit;color:var(--tx);cursor:pointer}.srow.ok{background:var(--okb)}.srow.chk{background:var(--ckb)}.srow.no{background:var(--nob)}
 .srow .tlb{margin:0;flex:none;gap:5px;padding:6px 8px}.srow .tlb i{width:13px;height:13px}.srow div{flex:1;min-width:0}.srow div b{display:block;font-size:15px}.srow div span{font-size:12px;color:var(--sub)}.srow em{flex:none;font-style:normal;font-weight:900;font-size:15px}.srow.ok em{color:var(--ok)}.srow.chk em{color:var(--ck)}.srow.no em{color:var(--no)}
 .sdet{display:block;width:100%;margin-top:6px;min-height:52px;border:2px solid var(--pri);border-radius:999px;background:var(--card);color:var(--pri);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+/* 인건비 탭 */
+.seg{display:flex;gap:6px;background:#F3F5F9;border-radius:16px;padding:4px;margin-bottom:12px}.seg button{flex:1;min-height:44px;border:0;border-radius:12px;background:none;font:inherit;font-weight:700;color:var(--sub);cursor:pointer}.seg button.on{background:var(--card);color:var(--tx);box-shadow:0 2px 6px rgba(17,24,39,.1)}
+#pmx{margin-top:6px}.kh{font-size:15px;margin:14px 0 6px}
+.ptile{background:var(--card);border-radius:22px;padding:14px 18px;margin:0 0 10px;box-shadow:0 12px 32px -18px rgba(17,24,39,.28)}.ptile small{display:block;font-size:13px;font-weight:700;color:var(--sub)}.ptile b{display:block;font-size:22px;font-weight:900;letter-spacing:-1px;margin-top:2px}.ptile span{font-size:13px;color:var(--sub)}
+.ptile.big{background:var(--okb)}.ptile.big b{font-size:32px;color:var(--ok)}.ptiles{display:flex;gap:10px}.ptiles .ptile{flex:1;min-width:0}
+.pwarn{background:var(--nob);color:var(--no);border-radius:18px;padding:12px 16px;margin:0 0 10px;font-size:14px;font-weight:700}
+#pout details.card summary{font-weight:700}
+#pay .row{grid-template-columns:1fr 1fr}#pay input[type=date]{padding-left:10px;padding-right:8px;font-size:15px}#pay label{font-size:14px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -204,28 +212,32 @@ input[type=month]::-webkit-date-and-time-value,input[type=date]::-webkit-date-an
 <div id="out"></div>
 </section>
 <section id='pay' hidden>
-<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">👋 호봉별 인건비 계산</p><h1>내 급여,<br>얼마나 나올까요?</h1><p class="sub">생년월일·입사일·직위만 넣으면 호봉부터 월 실수령액, 퇴직금까지 추산해요. 광주 호봉제 운영지침(안) 기준의 추정치입니다.</p></div>
+<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">👩‍🏫 호봉별 인건비</p><h1>내 월급은?</h1></div>
 <div class='card'>
-<div class='row'><div><label for='ptype'>직위</label><select id='ptype'><option value='s'>생활복지사</option><option value='j'>시설장</option></select></div>
-<div><label for='phb'>호봉 (자동 산출)</label><select id='phb'></select></div></div>
+<input type='hidden' id='ptype' value='s'>
+<div class='seg' id='pseg' role='group' aria-label='직위'><button type='button' data-t='s' class='on' aria-pressed='true'>생활복지사</button><button type='button' data-t='j' aria-pressed='false'>시설장</button></div>
 <div class='row'><div><label for='bd'>생년월일</label><input id='bd' type='date'></div><div><label for='jd'>입사일</label><input id='jd' type='date'></div></div>
-<div class='row'><div><label for='pm'>급여 기준월</label><input id='pm' type='month'></div><div><label for='dep'>부양가족 수(본인 포함)</label><input id='dep' type='number' min='1' max='10' value='1'></div></div>
-<p class='small' id='hbmsg'>생년월일과 입사일을 넣으면 호봉이 자동으로 정해져요. 호봉은 직접 고를 수도 있어요.</p>
-<details><summary>이전 경력이 있다면 (호봉에 합산)</summary>
-<div class='row'><div><label for='c1y'>사회복지시설 경력(100%) 년</label><input id='c1y' type='number' min='0' placeholder='0'></div><div><label for='c1m'>개월</label><input id='c1m' type='number' min='0' max='11' placeholder='0'></div></div>
-<div class='row'><div><label for='c2y'>유사경력(80%) 년</label><input id='c2y' type='number' min='0' placeholder='0'></div><div><label for='c2m'>개월</label><input id='c2m' type='number' min='0' max='11' placeholder='0'></div></div></details>
-<div class='row'><div><label for='kid'>자녀 수(만 8~20세)</label><input id='kid' type='number' min='0' max='10' value='0'></div><div><label for='san'>산재보험료율(%)</label><input id='san' type='number' step='0.001' value='0.862'></div></div>
-<label style='display:flex;gap:8px;align-items:center;font-weight:400'><input id='rep' type='checkbox' style='width:auto'> 대표자(설치·운영자) 겸 시설장 (시설장만 해당)</label>
-<label for='pre'>호봉제 도입 전 월 보수액(원, 선택 · 보전수당 계산용)</label><input id='pre' type='number' inputmode='numeric' placeholder='예) 3000000'>
-<details><summary>급여명세서 값으로 보정 (선택)</summary><div class='row'><div><label for='xtax'>소득세(원)</label><input id='xtax' type='number' inputmode='numeric' placeholder='간이세액표·명세서 값'></div><div><label for='xins'>근로자 4대보험 합계(원)</label><input id='xins' type='number' inputmode='numeric' placeholder='명세서 합계'></div></div><p class='small'>입력하면 추정 대신 이 값으로 실수령액을 계산해요. 지방소득세는 소득세의 10%예요.</p></details>
-<button class='go' id='pgo'>급여 계산하기</button></div>
+<button type='button' class='advt' id='pmore' aria-expanded='false'>더 정확하게 ▾</button>
+<div id='pmx' hidden>
+<div class='row'><div><label for='phb'>호봉</label><select id='phb'></select></div><div><label for='pm'>급여 기준월</label><input id='pm' type='month'></div></div>
+<div class='row'><div><label for='dep'>부양가족(본인 포함)</label><input id='dep' type='number' min='1' max='10' value='1'></div><div><label for='kid'>자녀(만 8~20세)</label><input id='kid' type='number' min='0' max='10' value='0'></div></div>
+<div class='row'><div><label for='c1y'>이전 경력(100%) 년</label><input id='c1y' type='number' min='0' placeholder='0'></div><div><label for='c1m'>개월</label><input id='c1m' type='number' min='0' max='11' placeholder='0'></div></div>
+<div class='row'><div><label for='c2y'>유사경력(80%) 년</label><input id='c2y' type='number' min='0' placeholder='0'></div><div><label for='c2m'>개월</label><input id='c2m' type='number' min='0' max='11' placeholder='0'></div></div>
+<div class='row'><div><label for='pre'>도입 전 월 보수(원)</label><input id='pre' type='number' inputmode='numeric'></div><div><label for='san'>산재보험료율(%)</label><input id='san' type='number' step='0.001' value='0.862'></div></div>
+<div class='row'><div><label for='xtax'>명세서 소득세(원)</label><input id='xtax' type='number' inputmode='numeric'></div><div><label for='xins'>명세서 4대보험(원)</label><input id='xins' type='number' inputmode='numeric'></div></div>
+<label id='repw' hidden style='display:flex;gap:8px;align-items:center;font-weight:400'><input id='rep' type='checkbox' style='width:auto'> 대표자(설치·운영자) 겸 시설장</label>
+<p class='small' id='hbmsg'></p>
+</div>
+</div>
 <div id='pout'></div>
-<details class='card'><summary>호봉 기준표 전체 보기</summary><div style='overflow-x:auto' id='hbt'></div></details>
-<details class='card'><summary>호봉제 적용 제외 대상 (붙임 2)</summary><ul class='nt'><li>공개 모집을 거치지 않은 종사자</li><li>이용아동수(현원) 10인 미만 시설(지원사업 안내에 따라 조건 완화 가능)</li><li>종사자 배치기준을 채우지 못한 경우의 해당 인원</li><li>지급 상한 연령 초과: 시설장 65세, 생활복지사 60세(상한기준일 6월 30일·12월 31일)</li><li>운영비·인건비 지원 특례 적용 2년 이내 행정처분을 받은 시설</li><li>보조금 중지·지급제한 명령을 받은 시설, 평가 컨설팅 미참여 등 감액·중지 시설</li><li>그 밖에 인건비 보조금 지급이 제한되는 경우</li></ul><p class='small'>제외 시 복지부 인건비 지원단가를 지급하며, 임금보전 대상 종사자도 보전 없이 복지부 단가를 지급합니다(p.10~11). 붙임 2는 2025년 사업안내 기준이라 2026년 지침 확인이 필요합니다.</p></details>
-<details class='card'><summary>호봉제 유의사항</summary><ul class='nt'><li>적용 대상: 국비 지원 센터의 정규직 법정종사자(1일 8시간 이상 근무)(p.3)</li><li>호봉: 근무 1년에 1호봉. 호봉 획정·승급은 매월 1일까지 희망이음으로 자치구에 보고(p.4)</li><li>정기승급은 매월 1일자. 징계(정직 18개월·감봉 12개월·견책 6개월)·직위해제·휴직 중에는 승급 제한(p.5)</li><li>경력: 사회복지시설 100%, 유사경력 80%, 경력증명서로 증빙. 지역아동센터 경력은 2005.1.1.부터(p.6~7, 붙임4)</li><li>사회보험료는 과세 발생 금액만 지원하고 과지급분은 회계연도 말 반납(p.5)</li><li>퇴직급여: 1일 평균임금×30일×(재직일수/365). 대표자 겸 시설장 등은 보조금 지급 제외(p.6)</li><li>중도 입·퇴사는 일할계산. 신규 채용은 기존 종사자 임금 범위 내이며 보전수당 미지급(p.7~8)</li><li>추가 인건비 사업비는 타 용도·임의 수당 집행 불가, 집행잔액 반납(p.8)</li><li>이 지침은 ‘안’이며, 기준표 하단 주석(시설장 6호봉 이하 고정급)과 표(시설장 6호봉 2,705,300원)가 다르게 적혀 있어 자치구 확인이 필요합니다.</li></ul></details>
+<details class='card'><summary>호봉제 기준 자료</summary>
+<h3 class='kh'>호봉 기준표</h3><div style='overflow-x:auto' id='hbt'></div>
+<h3 class='kh'>적용 제외 대상 (붙임 2)</h3><ul class='nt'><li>공개 모집을 거치지 않은 종사자</li><li>이용아동수(현원) 10인 미만 시설(지원사업 안내에 따라 조건 완화 가능)</li><li>종사자 배치기준을 채우지 못한 경우의 해당 인원</li><li>지급 상한 연령 초과: 시설장 65세, 생활복지사 60세(상한기준일 6월 30일·12월 31일)</li><li>운영비·인건비 지원 특례 적용 2년 이내 행정처분을 받은 시설</li><li>보조금 중지·지급제한 명령을 받은 시설, 평가 컨설팅 미참여 등 감액·중지 시설</li><li>그 밖에 인건비 보조금 지급이 제한되는 경우</li></ul><p class='small'>제외 시 복지부 인건비 지원단가를 지급하며, 임금보전 대상 종사자도 보전 없이 복지부 단가를 지급합니다(p.10~11). 붙임 2는 2025년 사업안내 기준이라 2026년 지침 확인이 필요합니다.</p>
+<h3 class='kh'>유의사항</h3><ul class='nt'><li>적용 대상: 국비 지원 센터의 정규직 법정종사자(1일 8시간 이상 근무)(p.3)</li><li>호봉: 근무 1년에 1호봉. 호봉 획정·승급은 매월 1일까지 희망이음으로 자치구에 보고(p.4)</li><li>정기승급은 매월 1일자. 징계(정직 18개월·감봉 12개월·견책 6개월)·직위해제·휴직 중에는 승급 제한(p.5)</li><li>경력: 사회복지시설 100%, 유사경력 80%, 경력증명서로 증빙. 지역아동센터 경력은 2005.1.1.부터(p.6~7, 붙임4)</li><li>사회보험료는 과세 발생 금액만 지원하고 과지급분은 회계연도 말 반납(p.5)</li><li>퇴직급여: 1일 평균임금×30일×(재직일수/365). 대표자 겸 시설장 등은 보조금 지급 제외(p.6)</li><li>중도 입·퇴사는 일할계산. 신규 채용은 기존 종사자 임금 범위 내이며 보전수당 미지급(p.7~8)</li><li>추가 인건비 사업비는 타 용도·임의 수당 집행 불가, 집행잔액 반납(p.8)</li><li>이 지침은 ‘안’이며, 기준표 하단 주석(시설장 6호봉 이하 고정급)과 표(시설장 6호봉 2,705,300원)가 다르게 적혀 있어 자치구 확인이 필요합니다.</li></ul>
+</details>
 </section>
 <section id='set' hidden>
-<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">👋 월별 정산 점검</p><h1>이번 달 집행,<br>제대로 썼는지 볼까요?</h1><p class="sub">영수증 사진, 엑셀, PDF를 올리면 지출을 한 건씩 보조금 규정에 맞는지 점검해요.</p></div>
+<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">👋 월별 정산 점검</p><h1>이번 달 점검</h1></div>
 <div class='seg'><button class='on' id='sg1'>📎 증빙 점검</button><button id='sg2'>📊 집행 현황</button></div>
 <div id='sv1'>
 <div class='card'>
@@ -249,14 +261,14 @@ input[type=month]::-webkit-date-and-time-value,input[type=date]::-webkit-date-an
 </div>
 </section>
 <section id='kb' hidden>
-<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">👋 기준·사례</p><h1>헷갈릴 땐<br>사례부터 볼까요?</h1><p class="sub">자주 묻는 지출 유형을 한눈에 보고, 눌러서 근거까지 확인하세요.</p></div>
+<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">👋 기준·사례</p><h1>사례로 보기</h1></div>
 <div class='card'><input id='kq' type='search' placeholder='예) 강사비, 유류비, 월세'><div class='chips' id='kf' style='margin-top:10px'></div><div id='kbl' style='margin-top:12px'></div><p class='small' style='margin:0'>국고보조금 기준(가장 엄격)으로 표시돼요. 보조사업과 재원에 따라 달라질 수 있어 자세히 보기에서 확인하세요.</p></div>
 <div class='card'><h2>📌 공통 교부조건</h2><ul class='nt'><li>보조금은 교부 목적 외 다른 용도로 사용할 수 없어요.</li><li>사업내용이나 경비 배분을 바꾸려면 원칙적으로 사전 승인이 필요해요.</li><li>전용 계좌·전용카드를 쓰고 지출결의서와 증빙서류를 갖춰야 해요.</li><li>사업 완료 후 실적보고서와 정산서를 제출하고 집행잔액과 이자를 반납해요.</li><li>보조금으로 취득한 중요재산은 승인 없이 처분·양도·담보 제공을 할 수 없어요.</li></ul><p class='small'>제공된 2026년 인건비지원 교부결정서의 공통 조건을 요약한 내용이에요. 원문과 해당 연도 교부조건을 함께 확인하세요.</p></div>
 <div class='card' id='lgs' hidden><h2>📨 입력 내용 전달</h2><p class='small' id='lgt' style='margin:0 0 10px'></p><button class='chip' id='lgb'></button></div>
 <div class='card'><h2>🧭 회계 기본 원칙</h2><ul class='nt'><li>보조금 지출은 보조금 결제 전용카드나 전용계좌로 해요. (재무회계규칙 제29조①)</li><li>상용·소액 경비는 현금으로 쓸 수 있지만 보관 현금은 100만원 이하예요. (제29조②)</li><li>예산은 세출예산이 정한 목적 외에 쓸 수 없어요. (제15조)</li><li>관·항·목 간 전용은 절차가 필요하고, 결산 때 과목 전용조서를 붙여요. (제16조)</li><li>후원금은 후원자가 지정한 용도 외에 쓸 수 없고, 수입·지출은 후원금전용계좌로 해요. (제41조의4·제41조의7)</li><li>1회계연도의 출납은 회계연도 말까지 끝내야 해요. (제5조)</li><li>현금출납부·총계정원장·재산대장·비품관리대장을 갖춰요. (제24조)</li><li>물품은 연 1회 재물조사를 해요. (제40조의2)</li></ul></div>
 </section>
 <section id='adm' hidden>
-<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">🛠️ 관리자</p><h1>사용자 입력,<br>한눈에 확인해요</h1><p class="sub">“개선에 도움 주기”에 동의한 사용자의 확인 기록만 모여요. 이름·사진·파일·급여 정보는 수집하지 않아요.</p></div>
+<div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">🛠️ 관리자</p><h1>입력 한눈에</h1></div>
 <div class='card'><div class='chips' id='adp'><button class='chip sel' data-p='0'>전체</button><button class='chip' data-p='7'>최근 7일</button><button class='chip' data-p='30'>최근 30일</button></div>
 <input id='adq' type='search' placeholder='입력·사업명·분류 검색' style='margin-top:10px'><div class='chips' id='adfl' style='margin-top:10px'><button class='chip sel' data-f=''>전체</button><button class='chip' data-f='x'>🔴</button><button class='chip' data-f='c'>🟡</button><button class='chip' data-f='u'>⚪</button><button class='chip' data-f='o'>🟢</button></div>
 <div class='chips' style='margin-top:10px'><button class='chip' id='adall'>📋 로그 복사 (엑셀)</button><button class='chip' id='adx' hidden>🗑 모든 기록 삭제</button></div></div>
@@ -396,14 +408,18 @@ function taxAnn(S,np,hi,dep,kid){
  const ck=kid<=0?0:kid===1?250000:kid===2?550000:550000+(kid-2)*400000;
  return{tb,t,cr,ck,tax:Math.max(0,t-cr-ck-130000)}}
 function limitInfo(bd,L){const lim=new Date(bd.getFullYear()+L,bd.getMonth(),bd.getDate());const day=lim.getMonth()<6?new Date(lim.getFullYear(),5,30):new Date(lim.getFullYear(),11,31);return{day,stop:new Date(day.getFullYear(),day.getMonth()+1,1)}}
-function autoHB(){const j=D($('jd').value);if(!j){$('hbmsg').textContent='생년월일과 입사일을 넣으면 호봉이 자동으로 정해져요. 호봉은 직접 고를 수도 있어요.';return null}
+let NX=null,MANHB=false,PTR=false;
+function autoHB(){NX=null;const j=D($('jd').value);if(!j){$('hbmsg').textContent='';return null}
  const ref=refD(),n=id=>Number($(id).value)||0,prior=n('c1y')*12+n('c1m')+0.8*(n('c2y')*12+n('c2m')),cur=mBet(j,ref),tot=cur+prior,h=Math.min(18,1+Math.floor((tot+1e-9)/12));
- ph.value=h;let nx;if(h<18){const k=Math.max(1,Math.ceil(12*h-tot-1e-9));nx=' 다음 승급은 '+fmtD(new Date(ref.getFullYear(),ref.getMonth()+k,1))+'('+(h+1)+'호봉 예상)이에요.'}else nx=' 상한 호봉이에요.';
- $('hbmsg').textContent='입사 후 '+cur+'개월'+(prior?' + 이전 경력 환산 '+prior.toFixed(1)+'개월':'')+' → '+h+'호봉으로 계산했어요.'+nx+' 실제 호봉은 임용권자가 획정하고 자치구가 확인합니다.';return h}
-['jd','pm','c1y','c1m','c2y','c2m'].forEach(id=>{$(id).addEventListener('input',autoHB);$(id).addEventListener('change',autoHB)});
-ph.addEventListener('change',()=>{$('hbmsg').textContent='직접 선택한 '+ph.value+'호봉으로 계산해요.'});
-$('pgo').onclick=()=>{track({k:'p'});
- const t=$('ptype').value,j=t==='j',ref=refD();autoHB();const h=Number(ph.value),b=bonus(t,h);
+ ph.value=h;if(h<18){const k=Math.max(1,Math.ceil(12*h-tot-1e-9));NX={d:new Date(ref.getFullYear(),ref.getMonth()+k,1),h:h+1}}
+ $('hbmsg').textContent='입사 후 '+cur+'개월'+(prior?' + 이전 경력 '+prior.toFixed(1)+'개월':'')+' → '+h+'호봉 (실제 호봉은 임용권자가 획정)';return h}
+['jd','c1y','c1m','c2y','c2m'].forEach(id=>$(id).addEventListener('input',()=>{MANHB=false}));
+ph.addEventListener('change',()=>{MANHB=true;NX=null;$('hbmsg').textContent='직접 고른 '+ph.value+'호봉으로 계산'});
+$('pmore').onclick=()=>{const o=$('pmx').hidden;$('pmx').hidden=!o;$('pmore').setAttribute('aria-expanded',o);$('pmore').textContent=o?'더 정확하게 ▴':'더 정확하게 ▾'};
+$('pseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('pseg').querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});$('ptype').value=b.dataset.t;$('repw').hidden=b.dataset.t!=='j';if(b.dataset.t!=='j')$('rep').checked=false;pcalc()});
+$('pay').addEventListener('input',e=>{if(e.target.id!=='phb')pcalc()});$('pay').addEventListener('change',e=>{if(e.target.matches('input,select'))pcalc()});
+function pcalc(){
+ const t=$('ptype').value,j=t==='j',ref=refD();if(!MANHB)autoHB();if(!$('jd').value&&!MANHB){$('pout').innerHTML='';return}if(!PTR){PTR=true;track({k:'p'})}const h=Number(ph.value),b=bonus(t,h);
  const bd=D($('bd').value),jd=D($('jd').value),age=bd?ageAt(bd,ref):null,n65=!!(bd&&jd&&ageAt(bd,jd)>=65),rep=j&&$('rep').checked;
  const I=insur(b.pay,age,j,n65,rep),dep=Math.max(1,Number($('dep').value)||1),kid=Math.max(0,Number($('kid').value)||0);
  const A=age===null?40:age,w={np:(A<60?b.pay*0.0475:0),hi:b.pay*0.03595,lt:b.pay*0.0719*0.1314/2,ei:(rep||n65)?0:b.pay*0.009},ws0=w.np+w.hi+w.lt+w.ei,xi=Number($('xins').value)||0,xt=$('xtax').value===''?null:Number($('xtax').value),ws=xi||ws0;
@@ -415,10 +431,9 @@ $('pgo').onclick=()=>{track({k:'p'});
  const tb=(rows)=>'<table>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td style="text-align:right;white-space:nowrap">'+r[1]+'</td></tr>').join('')+'</table>';
  const R1=[['기본급(월 지급액)',K(b.pay)],...(xi?[['근로자 4대보험(명세서 값)',K(xi)]]:[['국민연금(근로자 4.75%)',K(w.np)],['건강보험(근로자 3.595%)',K(w.hi)],['장기요양(근로자 절반)',K(w.lt)],['고용보험(근로자 0.9%)',K(w.ei)]]),['소득세('+(xt!==null?'명세서 값':'월 평균 추정')+')',K(itx)],['지방소득세(소득세의 10%)',K(ltx)],['월 실수령액(추정)',K(net)],['명절휴가비(연 기본급 100%, 상·하반기 각 50%)',K(b.pay/2)+' ×2회 (세전)']];
  const R2=[['기준표 기준액',K(b.base)],[(j?'92%':'96%')+' 적용액',K(b.r)],['고정급제 기본급(하한)',K(b.fx)],...I.rows,['호봉제 총 급여액(추정)',K(tot)],['국비 인건비 지원기준액(2026)',K(nat)],['기본급 추가분(시·구비) = 총 급여액 − 지원기준액',K(add)],['보전수당(월) = 도입 전 보수액 − 기본급',pre?(nw?'2024.9.1. 이후 입사자는 제외':K(comp)):'도입 전 보수액 미입력']];
- $('pout').innerHTML=`<div class='ban ok plain'><b>${h}호봉${h===18?' 이상':''} · 월 실수령액 ${K(net)}</b><p>${j?'시설장':'생활복지사'} 기준 추정치예요. 세전 월 기본급은 ${K(b.pay)}입니다.${b.r<b.fx?' 적용액이 고정급보다 낮아 고정급제 기본급이 적용돼요.':''}</p></div>
-<div class='card'><h2>💰 내 월급</h2>${tb(R1)}<p class='small'>소득세는 근로소득공제·인적공제(본인+부양가족 1인당 150만원)·4대보험료 공제·근로소득세액공제·표준세액공제(13만원)를 반영해 연 소득(월 기본급×13, 명절휴가비 포함)으로 환산한 추정치예요. 간이세액표의 실제 원천징수액이나 연말정산 결과와 다를 수 있어요.</p></div>
-<div class='card'><h2>🧓 퇴직금</h2>${tb([['재직일수(입사일~기준월 말일)',jd?days.toLocaleString('ko-KR')+'일':'입사일 미입력'],['지금 퇴직하면 퇴직금(추정)',rep?'지급 불가(대표자 겸 시설장)':!jd?'입사일을 넣어 주세요':days<365?'계속근로 1년 미만은 지급 제외':K(sev)],['월 퇴직적립금(사업주 부담)',K(rep?0:b.pay/12)]])}<p class='small'>퇴직금 = 1일 평균임금×30일×(재직일수/365)를 월 기본급과 명절휴가비 월평균으로 근사했어요. 퇴직소득세는 반영하지 않았고, 주 15시간 미만 근로자·동거 친족만 쓰는 시설 종사자도 제외돼요(지침 p.6).</p></div>
-<div class='card'><h2>🏢 기관(보조금) 부담</h2>${tb(R2)}<ul class='nt'>${nl.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div class='cite'><b>광주 호봉제 운영지침(안) p.2~6, 붙임1 p.9 · 사업안내 p.115</b>기본급은 호봉기준표, 총 급여액은 기본급에 4대보험 기관부담금과 퇴직적립금을 더한 금액이에요. 기본급 추가분은 총 급여액에서 국비 인건비 지원기준액을 뺀 금액을 시·구비로 지원합니다.</div><p class='small'>적용 요율(2026): 국민연금 9.5% · 건강보험 7.19% · 장기요양 건강보험료의 13.14% · 고용보험 실업급여 1.8%(노사 각 0.9%) + 고용안정·직능개발 0.25%(사업주, 150인 미만) · 산재보험 업종별. 보험료 절사와 국민연금 상·하한은 반영하지 않은 추정치이며, 사회보험료는 과세 발생 금액만 지원해요(p.5).</p></div>`};
+ const WN=nl.filter(x=>x.startsWith('⚠️')||x.includes('지급 상한에 가까워요')),NL=nl.filter(x=>!WN.includes(x)),man=v=>Math.round(v/1e4).toLocaleString('ko-KR')+'만원',sd=d=>String(d.getFullYear()).slice(2)+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.';
+ const tl=[];if(!rep&&jd&&days>=365)tl.push(`<div class='ptile'><small>지금 퇴직하면</small><b>${man(sev)}</b><span>재직 ${days.toLocaleString('ko-KR')}일</span></div>`);if(NX&&!MANHB)tl.push(`<div class='ptile'><small>다음 승급</small><b>${sd(NX.d)}</b><span>${NX.h}호봉</span></div>`);
+ $('pout').innerHTML=WN.map(x=>`<p class='pwarn'>${esc(x)}</p>`).join('')+`<div class='ptile big'><small>월 실수령액</small><b>${K(net)}</b><span>${h}호봉${h===18?' 이상':''} · 세전 ${K(b.pay)}</span></div>`+(tl.length?`<div class='ptiles'>${tl.join('')}</div>`:'')+`<details class='card'><summary>월급 내역</summary>${tb(R1)}<p class='small'>소득세는 근로소득공제·인적공제(본인+부양가족 1인당 150만원)·4대보험료 공제·근로소득세액공제·표준세액공제(13만원)를 반영해 연 소득(월 기본급×13, 명절휴가비 포함)으로 환산한 추정치예요. 간이세액표의 실제 원천징수액이나 연말정산 결과와 다를 수 있어요.</p>${tb([['재직일수(입사일~기준월 말일)',jd?days.toLocaleString('ko-KR')+'일':'입사일 미입력'],['지금 퇴직하면 퇴직금(추정)',rep?'지급 불가(대표자 겸 시설장)':!jd?'입사일을 넣어 주세요':days<365?'계속근로 1년 미만은 지급 제외':K(sev)],['월 퇴직적립금(사업주 부담)',K(rep?0:b.pay/12)]])}<p class='small'>퇴직금 = 1일 평균임금×30일×(재직일수/365)를 월 기본급과 명절휴가비 월평균으로 근사했어요. 퇴직소득세는 반영하지 않았고, 주 15시간 미만 근로자·동거 친족만 쓰는 시설 종사자도 제외돼요(지침 p.6).</p></details><details class='card'><summary>기관 부담 (센터장용)</summary>${tb(R2)}<ul class='nt'>${NL.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div class='cite'><b>광주 호봉제 운영지침(안) p.2~6, 붙임1 p.9 · 사업안내 p.115</b>기본급은 호봉기준표, 총 급여액은 기본급에 4대보험 기관부담금과 퇴직적립금을 더한 금액이에요. 기본급 추가분은 총 급여액에서 국비 인건비 지원기준액을 뺀 금액을 시·구비로 지원합니다.</div><p class='small'>적용 요율(2026): 국민연금 9.5% · 건강보험 7.19% · 장기요양 건강보험료의 13.14% · 고용보험 실업급여 1.8%(노사 각 0.9%) + 고용안정·직능개발 0.25%(사업주, 150인 미만) · 산재보험 업종별. 보험료 절사와 국민연금 상·하한은 반영하지 않은 추정치이며, 사회보험료는 과세 발생 금액만 지원해요(p.5).</p></details>`};
 
 function tab(n){[1,2,3,4,5].forEach(k=>$('t'+k).classList.toggle('on',n===k));$('home').hidden=n!==1;$('pay').hidden=n!==2;$('set').hidden=n!==3;$('kb').hidden=n!==4;$('adm').hidden=n!==5;$('res').hidden=true;if(n===5)admInit();window.scrollTo(0,0)}
 $('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);$('t5').onclick=()=>tab(5);
