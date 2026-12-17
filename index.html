@@ -201,7 +201,7 @@ section>.hero~*{position:relative;z-index:2}
 </div>
 <button class="go" id="go">확인해 볼게요</button>
 <button type="button" class="advt" id="advt" aria-expanded="false">분류로 찾기 ▾</button>
-<div class="pbox" id="pbox" hidden><label class="pbtn" for="pic">📷 영수증·물품 사진으로 확인<input id="pic" type="file" accept="image/*" hidden></label><p class="small" style="margin:8px 4px 0">영수증이나 살 물건 사진을 올리면 항목을 읽어서 같은 기준으로 확인해요. 카드번호·주민번호는 가리고 찍어 주세요. 이 앱에는 사진이 저장되지 않고, 읽을 때만 Claude에 전달돼요. 처음 쓸 때 Claude 사용 허용 창이 떠요.</p><div id="pres"></div></div>
+<div class="pbox" id="pbox" hidden><label class="pbtn" for="pic">📷 영수증·물품 사진으로 확인<input id="pic" type="file" accept="image/*" hidden></label><p class="small" style="margin:8px 4px 0">영수증이나 살 물건 사진을 올리면 항목을 읽어서 같은 기준으로 확인해요. 카드번호·주민번호는 가리고 찍어 주세요. 사진은 이 앱에 저장되지 않아요.</p><div id="pres"></div></div>
 </div>
 <div class='card' id='lgc' hidden><h2>📨 개선에 도움 주실래요?</h2><p class='small' style='margin:0 0 10px'>확인한 지출 내용·보조사업명·금액·판정 결과·이용 시각을 관리자에게 전달해 규칙을 더 정확하게 고치는 데 써요. 이름은 전달되지 않고, 사진·엑셀·PDF 파일 내용과 호봉·급여 입력값은 전달하지 않아요. 언제든 ‘기준·사례’ 탭에서 끌 수 있어요.</p><div class='chips'><button class='chip sel' id='lgy'>동의하고 도울게요</button><button class='chip' id='lgn'>괜찮아요</button></div></div>
 <details class="card"><summary>확인 기준 자료</summary>
@@ -245,7 +245,7 @@ section>.hero~*{position:relative;z-index:2}
 <div class='row'><div><label for='smo'>정산 월</label><input id='smo' type='month'></div><div><label for='sfund'>보조사업명</label><select id='sfund'></select></div></div>
 <p class='small' id='smsg' style='color:var(--no);margin:6px 2px 0'></p>
 <label for='stot'>정산보고서의 월 집행 총액(원, 선택)</label><input id='stot' type='number' inputmode='numeric' placeholder='예) 2500000'>
-<div class='pbox' style='border:0;padding-top:12px;margin-top:4px'><label class='pbtn' for='sfile'>📎 영수증 사진·엑셀·PDF 올리기<input id='sfile' type='file' multiple accept='image/*,.xlsx,.xls,.csv,.pdf' hidden></label><div class='chips' id='sfl' style='margin-top:10px'></div><p class='small' style='margin:6px 4px 0'>최대 10개까지 올릴 수 있어요. 엑셀은 앞 240줄, PDF는 앞 12쪽까지 읽어요. 스캔본 PDF는 사진으로 올려 주세요. 카드번호·주민번호는 가리고 올려 주세요. 파일은 이 앱에 저장되지 않고 읽을 때만 Claude에 전달돼요.</p></div>
+<div class='pbox' style='border:0;padding-top:12px;margin-top:4px'><label class='pbtn' for='sfile'>📎 영수증 사진·엑셀·PDF 올리기<input id='sfile' type='file' multiple accept='image/*,.xlsx,.xls,.csv,.pdf' hidden></label><div class='chips' id='sfl' style='margin-top:10px'></div><p class='small' style='margin:6px 4px 0'>최대 10개까지 올릴 수 있어요. 엑셀은 앞 240줄, PDF는 앞 12쪽까지 읽어요. 스캔본 PDF는 사진으로 올려 주세요. 카드번호·주민번호는 가리고 올려 주세요. 파일은 이 앱에 저장되지 않아요.</p></div>
 <button class='go' id='sgo' disabled>정산 점검하기</button>
 </div>
 <div id='sout'></div>
@@ -466,7 +466,7 @@ $('pic').onchange=async()=>{const file=$('pic').files[0];if(!file||!PIC)return;c
  out.innerHTML='<div class="pr"><p class="small" style="margin:0">사진을 읽는 중이에요…</p></div>';
  const list=RULES.map((r,i)=>i+': '+r.n+' ('+r.k.slice(0,8).map(x=>x.replace(/^=/,'')).join(', ')+')').join('\n');
  const pr='영수증, 카드전표, 세금계산서, 견적서, 구입할 물품 사진 중 하나가 올라왔어. 사진에 실제로 보이는 내용만 읽어서 JSON으로 정리해 줘. 안 보이는 값은 추측하지 말고 빈 문자열이나 null로 둬. 가능·불가 판정은 하지 말고 읽기와 분류만 해. 각 품목을 아래 분류표 번호 중 가장 알맞은 것에 연결하고, 맞는 것이 없으면 -1로 해. 카드번호·주민번호 같은 개인정보는 결과에 적지 마.\n분류표:\n'+list+'\n답은 JSON 하나만: {"doc":"영수증|카드전표|세금계산서|견적서|물품사진|기타","vendor":"","date":"YYYY-MM-DD 또는 빈 문자열","total":null,"items":[{"name":"품목명","amount":null,"rule":-1}],"issues":["증빙 문서 자체의 문제만 짧게(날짜·상호·사업자번호가 안 보임, 간이영수증, 글씨 흐림 등)"]}';
- try{renderPic(await PIC.json(pr,{images:file}),$('fund').value||'a')}catch(e){const m={not_granted:'Claude 사용을 허용해야 사진 확인을 쓸 수 있어요.',rate_limited:'잠시 후 다시 시도해 주세요.',image_rejected:'사진을 읽을 수 없어요. 다른 사진으로 시도해 주세요.',invalid_json:'사진 내용을 정리하지 못했어요. 더 선명하게 다시 찍어 주세요.'};out.innerHTML='<div class="pr"><p class="small" style="margin:0">'+(m[e&&e.code]||'사진 확인에 실패했어요. 잠시 후 다시 해 주세요.')+'</p></div>'}
+ try{renderPic(await PIC.json(pr,{images:file}),$('fund').value||'a')}catch(e){const m={not_granted:'사용을 허용해야 사진 확인을 쓸 수 있어요.',rate_limited:'잠시 후 다시 시도해 주세요.',image_rejected:'사진을 읽을 수 없어요. 다른 사진으로 시도해 주세요.',invalid_json:'사진 내용을 정리하지 못했어요. 더 선명하게 다시 찍어 주세요.'};out.innerHTML='<div class="pr"><p class="small" style="margin:0">'+(m[e&&e.code]||'사진 확인에 실패했어요. 잠시 후 다시 해 주세요.')+'</p></div>'}
  $('pic').value=''};
 const RISK=`<details class="card"><summary>⚠️ 점검에서 자주 걸리는 부분</summary><ul class="nt"><li>가족·친인척이 운영하는 업체와 거래하지 않았나요?</li><li>근무 실적이 없는 인건비·수당 지급은 없나요?</li><li>견적서·계약서·거래명세서가 문서로 남아 있나요?</li></ul><p class="small">참고: 기획재정부는 2024년 e나라도움 점검에서 거래계약 과정의 부정과 가족 간 거래가 적발 금액의 87.4%를 차지했다고 밝혔습니다. 국고보조금 전반의 점검 경향이며 법령 조항은 아닙니다.</p></details>`;
 function fb(s,done){const t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();ok?done():prompt('복사가 막혀 있어요. 아래 내용을 직접 복사해 주세요.',s)}
@@ -514,8 +514,8 @@ function renderSet(rows,iss,mo){
  const bad=rows.filter(r=>r.v!=='o');
  const sm='[월별 정산 점검]\n- 정산월: '+mo+'\n- 보조사업: '+pn+'\n- 읽은 지출: '+rows.length+'건 / '+K(tot)+'\n'+['o','c','x','u'].map(k=>'- '+VL[k]+': '+g(k).length+'건 / '+K(am(g(k)))).join('\n')+(bad.length?'\n\n[확인이 필요한 지출]\n'+bad.slice(0,30).map(r=>'· '+(r.d||'날짜 없음')+' '+r.n+' '+(r.a?r.a.toLocaleString('ko-KR')+'원':'')+' → '+VL[r.v]+(r.fl.length?' ('+r.fl.join(', ')+')':'')).join('\n'):'')+(iss.length?'\n\n[증빙 확인 사항]\n'+iss.map(x=>'· '+x).join('\n'):'')+'\n\n※ 참고용 점검 결과이며 최종 판단은 관할 지자체 확인이 필요합니다.';
  $('scp').onclick=()=>cpy(sm,$('scp'));$('sap').onclick=()=>gapply(rows,f,mo)}
-const EM={not_granted:'Claude 사용을 허용해야 읽을 수 있어요.',rate_limited:'잠시 후 다시 시도해 주세요.',image_rejected:'사진을 읽을 수 없어요.',invalid_json:'내용을 정리하지 못했어요. 더 선명한 파일로 다시 올려 주세요.',lib:'파일 읽기 도구를 불러오지 못했어요. 사진으로 올려 주세요.',empty:'글자를 찾지 못했어요. 스캔본이면 사진으로 올려 주세요.',type:'지원하지 않는 파일이에요.',noimg:'이 화면에서는 사진을 읽을 수 없어요.'};
-$('sgo').onclick=async()=>{const f=$('sfund').value,m=$('smsg');m.textContent='';if(!f){m.textContent='보조사업명을 먼저 선택해 주세요.';$('sfund').focus();return}if(!SAM){m.textContent='이 기능은 Claude 사용을 지원하는 화면에서만 쓸 수 있어요.';return}
+const EM={not_granted:'사용을 허용해야 읽을 수 있어요.',rate_limited:'잠시 후 다시 시도해 주세요.',image_rejected:'사진을 읽을 수 없어요.',invalid_json:'내용을 정리하지 못했어요. 더 선명한 파일로 다시 올려 주세요.',lib:'파일 읽기 도구를 불러오지 못했어요. 사진으로 올려 주세요.',empty:'글자를 찾지 못했어요. 스캔본이면 사진으로 올려 주세요.',type:'지원하지 않는 파일이에요.',noimg:'이 화면에서는 사진을 읽을 수 없어요.'};
+$('sgo').onclick=async()=>{const f=$('sfund').value,m=$('smsg');m.textContent='';if(!f){m.textContent='보조사업명을 먼저 선택해 주세요.';$('sfund').focus();return}if(!SAM){m.textContent='이 화면에서는 증빙 점검을 쓸 수 없어요.';return}
  $('sgo').disabled=true;let rows=[],iss=[];
  for(let i=0;i<SF.length;i++){$('sout').innerHTML='<div class="pr"><p class="small" style="margin:0">'+(i+1)+'/'+SF.length+' 읽는 중… '+esc(SF[i].name)+'</p></div>';try{const r=await readFile(SF[i]);rows=rows.concat(r.rows);iss=iss.concat(r.iss)}catch(e){iss.push(SF[i].name+': '+(EM[e&&e.code]||EM[e&&e.message]||'읽지 못했어요.'))}}
  $('sgo').disabled=!SF.length;renderSet(rows,iss,$('smo').value)};
