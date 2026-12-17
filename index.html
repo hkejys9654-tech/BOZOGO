@@ -159,6 +159,13 @@ input[type=month]::-webkit-date-and-time-value,input[type=date]::-webkit-date-an
 .bubble{filter:none!important;-webkit-filter:none!important;border-radius:0;z-index:-1;pointer-events:none}
 .b1{width:340px;height:340px;right:0;top:-90px;background:radial-gradient(closest-side,var(--pri),transparent);opacity:.42}
 .b2{width:300px;height:300px;right:90px;top:10px;background:radial-gradient(closest-side,var(--sun),transparent);opacity:.75}
+/* 검색 한 번 흐름 */
+#home #qs{margin-bottom:0!important}#adv{margin-top:10px}.advt{display:block;margin:10px auto 0;background:none;border:0;color:var(--sub);font-weight:700;font-size:14px;padding:8px 12px;min-height:40px}
+#cands{margin-top:12px}#cands p{margin:0 0 8px;font-weight:700;color:var(--pri);font-size:15px}.cbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;min-height:60px;padding:10px 16px;margin:0 0 8px;border:2px solid var(--ln);border-radius:18px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}.cbtn b{font-size:17px}.cbtn span{font-size:13px;color:var(--sub)}
+.sumh{background:var(--card);border-radius:24px;padding:18px 20px;margin:0 0 12px;box-shadow:0 12px 32px -18px rgba(17,24,39,.28)}.sumh small{display:block;font-size:14px;font-weight:700;color:var(--sub)}.sumh h2{margin:4px 0 0;font-size:26px;font-weight:900;letter-spacing:-1px}.sumh input{margin-top:12px}
+.srow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin:0 0 8px;border:0;border-radius:18px;font:inherit;color:var(--tx);cursor:pointer}.srow.ok{background:var(--okb)}.srow.chk{background:var(--ckb)}.srow.no{background:var(--nob)}
+.srow .tlb{margin:0;flex:none;gap:5px;padding:6px 8px}.srow .tlb i{width:13px;height:13px}.srow div{flex:1;min-width:0}.srow div b{display:block;font-size:15px}.srow div span{font-size:12px;color:var(--sub)}.srow em{flex:none;font-style:normal;font-weight:900;font-size:15px}.srow.ok em{color:var(--ok)}.srow.chk em{color:var(--ck)}.srow.no em{color:var(--no)}
+.sdet{display:block;width:100%;margin-top:6px;min-height:52px;border:2px solid var(--pri);border-radius:999px;background:var(--card);color:var(--pri);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -170,8 +177,10 @@ input[type=month]::-webkit-date-and-time-value,input[type=date]::-webkit-date-an
 <section id="home">
 <div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">🚦 지역아동센터 보조금 신호등</p><div class="logo"><h1 aria-label="보조GO">보조<span class="gost">GO!</span><svg class="spk" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="var(--pri)" stroke-width="3" stroke-linecap="round"><path d="M5 12L4 3"></path><path d="M10 15L17 8"></path><path d="M12 21L21 19"></path></svg></h1><span class="tl" aria-hidden="true"><i></i><i></i><i></i></span></div><p class="sub">고르거나 검색하면 신호를 켜 드려요. 초록불이면 GO!</p></div>
 <div class="card">
-<label for="cat">무엇을 사거나 지급하시나요?</label>
-<input id="qs" type="search" aria-label="검색어" placeholder="🔍 검색어 (예: 에어컨 수리, 토너, 강사비)" style="margin-bottom:10px">
+<label for="qs">무엇을 사거나 지급하시나요?</label>
+<input id="qs" type="search" enterkeyhint="search" placeholder="🔍 예: 책장, 토너, 강사비">
+<div id="cands" hidden></div>
+<div id="adv" hidden>
 <div class="row" id="pk"><div><select id="cat" aria-label="분야"></select></div><div><select id="itm" aria-label="항목"></select></div></div>
 <p class="small" id="qhint" hidden style="margin:6px 2px 0">분야·항목을 고르거나 검색어로 찾아 보세요. 목록에 없으면 검색어만 적고 확인하면 돼요.</p>
 <div class="chips" id="rcn" hidden></div>
@@ -180,7 +189,9 @@ input[type=month]::-webkit-date-and-time-value,input[type=date]::-webkit-date-an
 <select id="fund"></select><p class="small" id="fmsg" style="color:var(--no);margin:6px 2px 0"></p></div>
 <div><label for="amt">금액(원, 선택)</label><input id="amt" type="number" inputmode="numeric" placeholder="예) 300000"></div>
 </div>
+</div>
 <button class="go" id="go">확인해 볼게요</button>
+<button type="button" class="advt" id="advt" aria-expanded="false">분류로 찾기 ▾</button>
 <div class="pbox" id="pbox" hidden><label class="pbtn" for="pic">📷 영수증·물품 사진으로 확인<input id="pic" type="file" accept="image/*" hidden></label><p class="small" style="margin:8px 4px 0">영수증이나 살 물건 사진을 올리면 항목을 읽어서 같은 기준으로 확인해요. 카드번호·주민번호는 가리고 찍어 주세요. 이 앱에는 사진이 저장되지 않고, 읽을 때만 Claude에 전달돼요. 처음 쓸 때 Claude 사용 허용 창이 떠요.</p><div id="pres"></div></div>
 </div>
 <div class='card' id='lgc' hidden><h2>📨 개선에 도움 주실래요?</h2><p class='small' style='margin:0 0 10px'>확인한 지출 내용·보조사업명·금액·판정 결과·이용 시각을 관리자에게 전달해 규칙을 더 정확하게 고치는 데 써요. 이름은 전달되지 않고, 사진·엑셀·PDF 파일 내용과 호봉·급여 입력값은 전달하지 않아요. 언제든 ‘기준·사례’ 탭에서 끌 수 있어요.</p><div class='chips'><button class='chip sel' id='lgy'>동의하고 도울게요</button><button class='chip' id='lgn'>괜찮아요</button></div></div>
@@ -315,10 +326,10 @@ const FL={균:"국비(균)",시:"시비",구:"구비"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const norm=s=>s.toLowerCase().replace(/\s+/g,"");
-const sel=$("fund");sel.innerHTML='<option value="" selected disabled>보조사업명을 선택해 주세요</option>';
+const sel=$("fund");sel.innerHTML='<option value="" selected>보조사업 전체 (재원별로 보기)</option>';
 let og,last="";PR.forEach((p,i)=>{if(p[0]!==last){og=document.createElement("optgroup");og.label=p[0];sel.appendChild(og);last=p[0]}const o=document.createElement("option");o.value=i;o.textContent=p[1];og.appendChild(o)});
 sel.insertAdjacentHTML("beforeend",'<option value="e">보조금 아님(후원금·전입금 등)</option>');
-sel.onchange=()=>{$("fmsg").textContent="";try{localStorage.setItem('fd',sel.value)}catch(e){}};try{const sv=localStorage.getItem('fd');if(sv&&[...sel.options].some(o=>o.value===sv))sel.value=sv}catch(e){}
+sel.onchange=()=>{$("fmsg").textContent=""};try{localStorage.removeItem('fd')}catch(e){}
 /* ===== 분야·항목 드롭다운 (규칙 이름으로 연결, 규칙 추가 시 여기에도 이름 추가) ===== */
 const CAT=[
 ["🏢 운영비 (공과금·임차·보험)",["전기·수도·가스·통신 등 공공요금","보험료·자동차세 등 제세공과금","시설 월세·건물 임차료","협(의)회 가입비·회비","과태료·가산금·연체료"]],
@@ -346,7 +357,7 @@ function pick(n){if(!RCAT[n])return false;qs.value='';cs.value=CAT.findIndex(x=>
 
 function find(t){const q=norm(t),tk=t.toLowerCase().split(/[\s,·/、+&()]+/).filter(Boolean);const hit=w=>w[0]==='='?tk.some(x=>new RegExp('^'+w.slice(1)+'[를을와과랑이가은는도등]?$').test(x)):q.includes(norm(w));return RULES.map(r=>({r,s:r.k.filter(hit).reduce((a,w)=>a+w.replace(/^=/,'').length,0)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s).map(o=>o.r)}
 function show(rule,alts,fund,amt){
- const P0=(fund==="a"||fund==="e")?null:PR[fund];const fk=fund==="e"?"e":fund==="a"?"n":(P0[2]["균"]?"n":"l");let [v,txt]=rule.f[fk];if(P0&&P0[5]&&rule.t!=="인"){v="x";txt="호봉제 추가지원 인건비는 인건비 외 용도·임의 수당으로 쓸 수 없고 잔액은 반납(광주 호봉제 운영지침(안) p.8)"}
+ const P0=(fund==="a"||fund==="e")?null:PR[fund];const fk=fund==="e"?"e":fund==="a"?"n":(P0[2]["균"]?"n":"l");let [v,txt]=rule.f[fk];if(P0&&P0[5]&&rule.t!=="인"){v="x";txt="호봉제 추가지원 인건비는 인건비 외 용도·임의 수당으로 쓸 수 없고 잔액은 반납(광주 호봉제 운영지침(안) p.8)"}else if(P0&&(P0[3]==="인")!==(rule.t==="인")){v="x";txt="운영비와 인건비 사이에는 서로 돌려 쓸 수 없음(지침 p.112)"}
  if(rule.lim&&amt&&amt>=rule.lim&&fk==="n"){v="x";txt="50만원 이상이면 소모품이 아닌 자산 구입으로 봐서 불가"}
  const [lab,ic,cl]=V[v];
  let h=`<div class="ban ${cl}"><span class="tlb" aria-hidden="true"><i class="r${v==="x"?" on":""}"></i><i class="y${v==="c"?" on":""}"></i><i class="g${v==="o"?" on":""}"></i></span><b>${({o:"쓸 수 있어요",x:"쓸 수 없어요",c:"조건을 확인해 주세요"})[v]}</b><p><strong>${esc(rule.n)}</strong> · ${esc(P0?P0[0]+" ▸ "+P0[1]:fund==="e"?"후원금·전입금 등":"국고보조금 기준(가장 엄격)")}<br>${esc(txt)}</p></div>`;
@@ -425,7 +436,7 @@ function insur(b,age,j,n65,rep){const san=(Number($('san').value)||0)/100;
  return{sum,rows,nl}}
 
 function fkOf(f){return f==='e'?'e':f==='a'?'n':(PR[f][2]['균']?'n':'l')}
-function vq(r,f,a){const k=fkOf(f);let v=r.f[k][0];const P=(f==='a'||f==='e')?null:PR[f];if(r.lim&&a&&a>=r.lim&&k==='n')v='x';if(P&&P[5]&&r.t!=='인')v='x';return v}
+function vq(r,f,a){const k=fkOf(f);let v=r.f[k][0];const P=(f==='a'||f==='e')?null:PR[f];if(r.lim&&a&&a>=r.lim&&k==='n')v='x';if(P&&P[5]&&r.t!=='인')v='x';if(P&&(P[3]==='인')!==(r.t==='인'))v='x';return v}
 (async()=>{try{const s=await window.claude.use('sample');const l=s&&await s.limits();if(s)SAM=s;if(l&&l.images){PIC=s;$('pbox').hidden=false}}catch(e){}})();
 function renderPic(d,f){d=d||{};const its=(Array.isArray(d.items)?d.items:[]).slice(0,12),iss=(Array.isArray(d.issues)?d.issues:[]).slice(0,5).map(String);const sm=its.reduce((a,x)=>a+(Number(x.amount)||0),0),tot=Number(d.total)||0;
  if(tot&&sm&&Math.abs(sm-tot)>1)iss.push('품목 금액 합계('+K(sm)+')와 합계('+K(tot)+')가 달라요. 사진을 다시 확인해 주세요.');
@@ -434,12 +445,12 @@ function renderPic(d,f){d=d||{};const its=(Array.isArray(d.items)?d.items:[]).sl
  if(iss.length)h+="<ul class='nt'>"+iss.map(x=>'<li>⚠️ '+esc(x)+'</li>').join('')+'</ul>';
  h+=its.length?'<p class="small">항목을 누르면 자세한 확인 결과가 나와요.</p><div class="chips" style="flex-wrap:wrap">'+its.map((x,i)=>{const r=RULES[x.rule],a=Number(x.amount)||0;return '<button class="chip" data-i="'+i+'">'+(r?V[vq(r,f,a)][1]:'⚪')+' '+esc(x.name||'품목')+(a?' '+a.toLocaleString('ko-KR')+'원':'')+'</button>'}).join('')+'</div>':'<p class="small">읽을 수 있는 품목이 없어요. 더 선명하게 다시 찍어 주세요.</p>';
  $('pres').innerHTML='<div class="pr">'+h+'</div>';
- $('pres').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=its[b.dataset.i],r=RULES[x.rule],a=Number(x.amount)||0,fd=$('fund').value;LAST={t:x.name||'',amt:a,fund:fd};ORIG=1;trk(r,x.name||'',a,fd);r?show(r,[],fd,a):none(x.name||'품목');$('home').hidden=true;$('res').hidden=false;window.scrollTo(0,0)})}
-$('pic').onchange=async()=>{const file=$('pic').files[0];if(!file||!PIC)return;if(!$('fund').value){$('fmsg').textContent='보조사업명을 먼저 선택해 주세요.';$('fund').focus();$('pic').value='';return}const out=$('pres');
+ $('pres').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=its[b.dataset.i],r=RULES[x.rule],a=Number(x.amount)||0,fd=$('fund').value||'a';LAST={t:x.name||'',amt:a,fund:fd};ORIG=1;trk(r,x.name||'',a,fd);r?show(r,[],fd,a):none(x.name||'품목');$('home').hidden=true;$('res').hidden=false;window.scrollTo(0,0)})}
+$('pic').onchange=async()=>{const file=$('pic').files[0];if(!file||!PIC)return;const out=$('pres');
  out.innerHTML='<div class="pr"><p class="small" style="margin:0">사진을 읽는 중이에요…</p></div>';
  const list=RULES.map((r,i)=>i+': '+r.n+' ('+r.k.slice(0,8).map(x=>x.replace(/^=/,'')).join(', ')+')').join('\n');
  const pr='영수증, 카드전표, 세금계산서, 견적서, 구입할 물품 사진 중 하나가 올라왔어. 사진에 실제로 보이는 내용만 읽어서 JSON으로 정리해 줘. 안 보이는 값은 추측하지 말고 빈 문자열이나 null로 둬. 가능·불가 판정은 하지 말고 읽기와 분류만 해. 각 품목을 아래 분류표 번호 중 가장 알맞은 것에 연결하고, 맞는 것이 없으면 -1로 해. 카드번호·주민번호 같은 개인정보는 결과에 적지 마.\n분류표:\n'+list+'\n답은 JSON 하나만: {"doc":"영수증|카드전표|세금계산서|견적서|물품사진|기타","vendor":"","date":"YYYY-MM-DD 또는 빈 문자열","total":null,"items":[{"name":"품목명","amount":null,"rule":-1}],"issues":["증빙 문서 자체의 문제만 짧게(날짜·상호·사업자번호가 안 보임, 간이영수증, 글씨 흐림 등)"]}';
- try{renderPic(await PIC.json(pr,{images:file}),$('fund').value)}catch(e){const m={not_granted:'Claude 사용을 허용해야 사진 확인을 쓸 수 있어요.',rate_limited:'잠시 후 다시 시도해 주세요.',image_rejected:'사진을 읽을 수 없어요. 다른 사진으로 시도해 주세요.',invalid_json:'사진 내용을 정리하지 못했어요. 더 선명하게 다시 찍어 주세요.'};out.innerHTML='<div class="pr"><p class="small" style="margin:0">'+(m[e&&e.code]||'사진 확인에 실패했어요. 잠시 후 다시 해 주세요.')+'</p></div>'}
+ try{renderPic(await PIC.json(pr,{images:file}),$('fund').value||'a')}catch(e){const m={not_granted:'Claude 사용을 허용해야 사진 확인을 쓸 수 있어요.',rate_limited:'잠시 후 다시 시도해 주세요.',image_rejected:'사진을 읽을 수 없어요. 다른 사진으로 시도해 주세요.',invalid_json:'사진 내용을 정리하지 못했어요. 더 선명하게 다시 찍어 주세요.'};out.innerHTML='<div class="pr"><p class="small" style="margin:0">'+(m[e&&e.code]||'사진 확인에 실패했어요. 잠시 후 다시 해 주세요.')+'</p></div>'}
  $('pic').value=''};
 const RISK=`<details class="card"><summary>⚠️ 점검에서 자주 걸리는 부분</summary><ul class="nt"><li>가족·친인척이 운영하는 업체와 거래하지 않았나요?</li><li>근무 실적이 없는 인건비·수당 지급은 없나요?</li><li>견적서·계약서·거래명세서가 문서로 남아 있나요?</li></ul><p class="small">참고: 기획재정부는 2024년 e나라도움 점검에서 거래계약 과정의 부정과 가족 간 거래가 적발 금액의 87.4%를 차지했다고 밝혔습니다. 국고보조금 전반의 점검 경향이며 법령 조항은 아닙니다.</p></details>`;
 function fb(s,done){const t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();ok?done():prompt('복사가 막혀 있어요. 아래 내용을 직접 복사해 주세요.',s)}
@@ -450,7 +461,7 @@ function rec(){}function showRec(){return;let a=[];try{a=JSON.parse(localStorage
 showRec();
 const LX='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',LP='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',LW='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',LD={};
 function loadJS(u){return LD[u]||(LD[u]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>no(new Error('lib'));document.head.appendChild(e)}))}
-$('sfund').innerHTML=sel.innerHTML;$('sfund').value=sel.value;$('smo').value=ym();
+$('sfund').innerHTML=sel.innerHTML;$('sfund').options[0].textContent='보조사업명을 선택해 주세요';$('sfund').options[0].disabled=true;$('sfund').value='';$('smo').value=ym();
 const SLIST=()=>RULES.map((r,i)=>i+': '+r.n+' ('+r.k.slice(0,8).map(x=>x.replace(/^=/,'')).join(', ')+')').join('\n');
 const SJ='{"date":"YYYY-MM-DD 또는 빈 문자열","vendor":"","items":[{"name":"적요 또는 품목명","amount":null,"rule":-1}],"issues":["증빙 자체의 문제만 짧게(날짜·상호 안 보임, 간이영수증, 글씨 흐림 등)"]}';
 const SCOMMON='안 보이는 값은 추측하지 말고 빈 문자열이나 null로 둬. 가능·불가 판정은 하지 말고 읽기와 분류만 해. 각 지출을 분류표 번호에 연결하고 맞는 게 없으면 -1로 해. 카드번호·주민번호 같은 개인정보는 적지 마.\n분류표:\n';
@@ -498,7 +509,7 @@ $('sg1').onclick=()=>segTo(1);$('sg2').onclick=()=>{segTo(2);gdraw()};
 const GN=()=>Array.from({length:12},()=>[0,0]);
 let GS={};try{GS=JSON.parse(localStorage.getItem('gl')||'{}')}catch(e){}
 function gsave(){try{localStorage.setItem('gl',JSON.stringify(GS))}catch(e){}}
-$('gf').innerHTML=sel.innerHTML;$('gf').value=sel.value;{const y=new Date().getFullYear();$('gy').innerHTML=[y-1,y,y+1].map(v=>'<option'+(v===y?' selected':'')+'>'+v+'</option>').join('')}
+$('gf').innerHTML=sel.innerHTML;$('gf').options[0].textContent='보조사업명을 선택해 주세요';$('gf').options[0].disabled=true;$('gf').value='';{const y=new Date().getFullYear();$('gy').innerHTML=[y-1,y,y+1].map(v=>'<option'+(v===y?' selected':'')+'>'+v+'</option>').join('')}
 function gcur(){const f=$('gf').value;if(!f)return null;const k=f+'|'+$('gy').value;return GS[k]||(GS[k]={b:0,m:GN()})}
 function gsum(){const c=gcur();if(!c)return;let g=0,e=0;c.m.forEach((r,i)=>{g+=r[0];e+=r[1];const d=r[0]-r[1],x=$('gr'+i);if(x){x.textContent=(r[0]||r[1])?d.toLocaleString('ko-KR'):'-';x.style.color=d<0?'var(--no)':''}});
  const b=c.b||g,rt=b?Math.round(e/b*1000)/10:0,w=[];
@@ -560,10 +571,40 @@ $('adq').oninput=admTbl;
 $('adall').onclick=()=>cpy('시각\t사용자\t보조사업\t입력\t분류\t판정\t금액\n'+admL().filter(e=>e.k==='c').map(e=>[fmtT(e.ts),e.u,e.f,e.t,e.r,VL[e.v],e.a].join('\t')).join('\n'),$('adall'));
 $('adx').onclick=async()=>{const b=$('adx');if(!b.dataset.s){b.dataset.s='1';b.textContent='정말 모두 지울까요? 한 번 더 누르세요';setTimeout(()=>{delete b.dataset.s;b.textContent='🗑 모든 기록 삭제'},3000);return}delete b.dataset.s;b.textContent='🗑 모든 기록 삭제';try{const s=await DB.collection('logs').get();await Promise.all(s.docs.map(d=>DB.doc('logs/'+d.id).delete()))}catch(e){}};
 
-$("go").onclick=()=>{const pr=rByN(is.value),w=qs.value.trim(),t=pr?pr.n:w;if(!t){alert("분야·항목을 고르거나 검색어를 적어 주세요.");(cs.value?is:qs).focus();return}if(!pr&&CAND.length){alert("검색된 항목 중에서 하나를 골라 주세요.");is.focus();return}if(!pr&&CALL){alert("고른 분야에는 없어요. 분야를 ‘전체 분야’로 바꿔 보세요.");cs.focus();return}if(!$("fund").value){$("fmsg").textContent="보조사업명을 먼저 선택해 주세요.";$("fund").focus();return}
- const m=pr?[pr].concat((CAND.length>1?CAND:CAT.find(c=>c[0]===RCAT[pr.n])[1]).filter(n=>n!==pr.n).map(rByN)):[],amt=Number($("amt").value)||0;rec(t);showRec();LAST={t,amt,fund:$("fund").value};ORIG=1;trk(m[0],t,amt,$("fund").value);m.length?show(m[0],m.slice(1,4),$("fund").value,amt):none(t);
- $("home").hidden=true;$("res").hidden=false;window.scrollTo(0,0)};
-$("back").onclick=()=>tab(ORIG);
+/* ===== 검색 한 번 → 재원별 결과 ===== */
+const SV={o:0,c:1,x:2},SL={o:'가능',c:'확인',x:'불가'};
+const GRP=[['국비가 섞인 운영비 사업',i=>PR[i][2]['균']&&PR[i][3]==='운'],['시·구비 운영비 사업',i=>!PR[i][2]['균']&&PR[i][3]==='운'],['인건비 사업',i=>PR[i][3]==='인']];
+let DET=false,SUMR=null;
+const advOpen=()=>!$('adv').hidden;
+$('advt').onclick=()=>{const o=!advOpen();$('adv').hidden=!o;$('advt').setAttribute('aria-expanded',o);$('advt').textContent=o?'분류로 찾기 ▴':'분류로 찾기 ▾'};
+function openRes(){$("home").hidden=true;$("res").hidden=false;window.scrollTo(0,0)}
+function summary(r,t,amt){SUMR=[r,t,amt];DET=false;
+ const rows=GRP.map(([nm,f])=>{const ix=PR.map((p,i)=>i).filter(f);const names=[...new Set(ix.map(i=>PR[i][1]))];return{nm,sub:names.slice(0,3).join(' · ')+(names.length>3?' 등':''),v:vq(r,ix[0],amt),k:ix[0]}});
+ rows.push({nm:'후원금·전입금',sub:'예산에 편성된 경우',v:vq(r,'e',amt),k:'e'});
+ rows.sort((a,b)=>SV[a.v]-SV[b.v]);
+ const tl=v=>'<span class="tlb" aria-hidden="true"><i class="r'+(v==='x'?' on':'')+'"></i><i class="y'+(v==='c'?' on':'')+'"></i><i class="g'+(v==='o'?' on':'')+'"></i></span>';
+ let h='<div class="sumh"><small>'+esc(t&&t!==r.n?t+' · '+r.n:r.n)+'</small><h2>어떤 돈으로 사세요?</h2>'+(r.lim?'<input id="samt" type="number" inputmode="numeric" placeholder="금액(원)" value="'+(amt||'')+'">':'')+'</div>';
+ h+=rows.map((o,n)=>'<button class="srow '+V[o.v][2]+'" data-n="'+n+'">'+tl(o.v)+'<div><b>'+esc(o.nm)+'</b><span>'+esc(o.sub)+'</span></div><em>'+SL[o.v]+'</em></button>').join('');
+ h+='<button class="sdet" id="sdet">근거·서류 자세히 보기</button>';
+ $('out').innerHTML=h;
+ $('out').querySelectorAll('.srow').forEach(b=>b.onclick=()=>{DET=true;show(r,[],rows[b.dataset.n].k,amt);window.scrollTo(0,0)});
+ $('sdet').onclick=()=>{DET=true;show(r,[],'a',amt);window.scrollTo(0,0)};
+ if($('samt'))$('samt').onchange=()=>summary(r,t,Number($('samt').value)||0)}
+function runRule(r,t,fd,amt){$('cands').hidden=true;LAST={t,amt,fund:fd||'a'};ORIG=1;trk(r,t,amt,fd||'a');if(fd){DET=false;SUMR=null;show(r,[],fd,amt)}else summary(r,t,amt);openRes()}
+function goSearch(){
+ const adv=advOpen(),pr=adv?rByN(is.value):null,w=qs.value.trim(),fd=adv?$("fund").value:'',amt=adv?(Number($("amt").value)||0):0;
+ if(pr)return runRule(pr,w||pr.n,fd,amt);
+ if(!w){qs.focus();return}
+ const nq=norm(w),L=find(w).map(r=>r.n);RULES.forEach(r=>{if(norm(r.n).includes(nq)&&!L.includes(r.n))L.push(r.n)});
+ if(!L.length){$('cands').hidden=true;LAST={t:w,amt,fund:fd||'a'};ORIG=1;trk(null,w,amt,fd||'a');SUMR=null;none(w);openRes();return}
+ if(L.length===1)return runRule(rByN(L[0]),w,fd,amt);
+ const c=$('cands');c.innerHTML='<p>어느 쪽인가요?</p>'+L.slice(0,4).map(n=>'<button class="cbtn" data-c="'+esc(n)+'"><b>'+esc(n)+'</b><span>'+esc((RCAT[n]||'').replace(/^\S+\s/,''))+'</span></button>').join('');c.hidden=false;
+ c.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>runRule(rByN(b.dataset.c),w,fd,amt));
+}
+$("go").onclick=goSearch;
+qs.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();qs.blur();goSearch()}});
+qs.addEventListener('input',()=>{$('cands').hidden=true});
+$("back").onclick=()=>{if(DET&&SUMR){summary(...SUMR);window.scrollTo(0,0)}else tab(ORIG)};
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body>
