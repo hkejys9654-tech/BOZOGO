@@ -388,8 +388,10 @@ function show(rule,alts,fund,amt){
  h+=`<div class="card"><h2>🗂️ 챙겨야 할 서류</h2><ul class="cl">${rule.d.concat(COMDOC).map(d=>`<li><label style="display:inline;font-weight:400"><input type="checkbox"> ${esc(d)}</label></li>`).join("")}</ul></div>`;
  h+=`<p class="small" style="margin:4px 6px 12px">근거: ${esc(srcLine(rule))}</p>`;
  h+=RISK;if(alts.length)h+=`<div class="card"><h2>비슷한 항목도 확인해 보세요</h2><div class="chips">${alts.map(a=>`<button class="chip" data-n="${esc(a.n)}">${esc(a.n)}</button>`).join("")}</div></div>`;
- const sm=`[보조금 사용 사전 확인]\n- 지출 내용: ${rule.n}${amt?" ("+amt.toLocaleString("ko-KR")+"원)":""}\n- 보조사업: ${P0?P0[0]+" ▸ "+P0[1]:fund==="e"?"후원금·전입금 등":"미선택(국비 기준)"}\n- 판정: ${({o:"적정",x:"부적정",c:"조건 확인 필요"})[v]} (${txt})\n- 회계과목: ${rule.a}\n- 준비서류: ${rule.d.concat(COMDOC).join(", ")}\n- 근거: ${rule.c.map(c=>c[0]).join(" / ")}\n※ 참고용 확인 결과이며 최종 판단은 관할 지자체 확인이 필요합니다.`;
- h=h.replace('</div>','</div><div class="chips"><button class="chip" id="cp">📋 품의서에 붙일 요약 복사</button></div>');
+ const fw=x=>String(x).replace(/면 OK/g,"면 사용 가능").replace(/운영비로 안 돼요/g,"운영비 사용 불가").replace(/안 돼요/g,"불가").replace(/ → /g,", ").replace(/써요/g,"집행");
+ const pj=v==="o"?"사용 가능":v==="x"?"사용 불가":(K==="ask"?"구 확인 필요":"조건부 사용 가능");
+ const sm=`[보조금 사용 사전 확인]\n- 지출 내용: ${rule.n}${amt?" ("+amt.toLocaleString("ko-KR")+"원)":""}\n- 재원: ${P0?P0[0]+" ▸ "+P0[1]:GF?"아동급식비(구 지원)":fund==="e"?"후원금·전입금":"국비 기준"}\n- 판정: ${pj}\n- ${v==="c"?"조건":"사유"}: ${fw(txt)}\n- 회계과목: ${rule.a}\n- 준비서류: ${rule.d.concat(COMDOC).join(", ")}\n- 근거: ${srcLine(rule).replace("지원 사업안내","2026 지역아동센터 지원 사업안내")}`;
+ h+=`<button class="sdet" id="cp" style="margin:4px 0 16px">📋 결재용 복사</button>`;
  $("out").innerHTML=h;$("cp").onclick=()=>cpy(sm,$("cp"));
  $("out").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const r=RULES.find(x=>x.n===b.dataset.n);show(r,alts.concat(rule).filter(x=>x!==r),fund,amt);window.scrollTo(0,0)});
 }
