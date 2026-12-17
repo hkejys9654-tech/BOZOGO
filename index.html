@@ -647,8 +647,8 @@ NAV.push(()=>tab(1));try{history.replaceState({bz:1},'')}catch(e){}
 (()=>{let sx=0,sy=0,on=false,dx=0,els=[];const W=()=>innerWidth;
  const vis=()=>['home','res','pay','set','kb','adm'].map(i=>$(i)).filter(x=>x&&!x.hidden);
  const skip=t=>t.closest('input,select,textarea,table,[style*="overflow-x"],.seg,.chips');
- addEventListener('touchstart',e=>{if(e.touches.length!==1||NAV.length<2||skip(e.target)){on=false;return}const t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;
-  on=!(sx<24&&!navigator.standalone)},{passive:true});
+ const APP=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+ addEventListener('touchstart',e=>{if(!APP||e.touches.length!==1||NAV.length<2||skip(e.target)){on=false;return}const t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;on=true},{passive:true});
  addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0],x=t.clientX-sx,y=t.clientY-sy;
   if(!els.length){if(Math.abs(y)>12&&Math.abs(y)>Math.abs(x)){on=false;return}if(x<12)return;els=vis();if(!els.length){on=false;return}els.forEach(el=>{el.style.transition='none'})}
   dx=Math.max(0,x);els.forEach(el=>{el.style.transform='translateX('+dx+'px)';el.style.opacity=String(1-dx/W()*.5)})},{passive:true});
