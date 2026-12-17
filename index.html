@@ -179,6 +179,8 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .ban .bc{font-size:17px;font-weight:700;margin-top:8px}.ban.ok .bc{color:var(--ok)}.ban.chk .bc{color:var(--ck)}.ban.no .bc{color:var(--no)}
 .ban.chk::after{content:"조건부";font-size:20px}.ban.chk.ask::after{content:"문의";font-size:24px}.ban.ask{background:#FFEEDD}.ban.ask .bc{color:#C2410C}
 .srow.ask{background:#FFEEDD}.srow.ask em{color:#C2410C}
+.navback{display:none;border:0;background:none;color:var(--pri);font:inherit;font-size:16px;font-weight:700;padding:6px 2px;margin:0 0 4px;cursor:pointer}
+@media (hover:hover) and (pointer:fine){body.cb .navback{display:inline-block}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -188,6 +190,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 <main>
 <nav class='tabs'><button class='tab on' id='t1'><span>🧾</span>보조금 체크</button><button class='tab' id='t2'><span>👩‍🏫</span>호봉별 인건비</button><button class='tab' id='t3'><span>🗓️</span>월별 정산</button><button class='tab' id='t4'><span>📚</span>기준·사례</button><button class='tab' id='t5' hidden><span>🛠️</span>관리자</button></nav>
 <section id="home">
+<button type="button" class="navback">← 뒤로</button>
 <div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">🚦 지역아동센터 보조금 신호등</p><div class="logo"><h1 aria-label="보조GO">보조<span class="gost">GO!</span><svg class="spk" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="var(--pri)" stroke-width="3" stroke-linecap="round"><path d="M5 12L4 3"></path><path d="M10 15L17 8"></path><path d="M12 21L21 19"></path></svg></h1><span class="tl" aria-hidden="true"><i></i><i></i><i></i></span></div><p class="sub">고르거나 검색하면 신호를 켜 드려요. 초록불이면 GO!</p></div>
 <div class="card">
 <label for="qs">무엇을 사거나 지급하시나요?</label>
@@ -216,6 +219,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 <div id="out"></div>
 </section>
 <section id='pay' hidden>
+<button type="button" class="navback">← 뒤로</button>
 <div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">👩‍🏫 호봉별 인건비</p><h1>내 월급은?</h1></div>
 <div class='card'>
 <input type='hidden' id='ptype' value='s'>
@@ -241,6 +245,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 </details>
 </section>
 <section id='set' hidden>
+<button type="button" class="navback">← 뒤로</button>
 <div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">🗓️ 월별 정산</p><h1>이번 달 점검</h1></div>
 <div class='seg'><button class='on' id='sg1'>📎 증빙 점검</button><button id='sg2'>📊 집행 현황</button></div>
 <div id='sv1'>
@@ -265,6 +270,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 </div>
 </section>
 <section id='kb' hidden>
+<button type="button" class="navback">← 뒤로</button>
 <div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">📚 기준·사례</p><h1>사례로 보기</h1></div>
 <div class='card'><input id='kq' type='search' placeholder='예) 강사비, 유류비, 월세'><div class='chips' id='kf' style='margin-top:10px'></div><div id='kbl' style='margin-top:12px'></div><p class='small' style='margin:0'>국고보조금 기준(가장 엄격)으로 표시돼요. 보조사업과 재원에 따라 달라질 수 있어 자세히 보기에서 확인하세요.</p></div>
 <div class='card'><h2>📌 공통 교부조건</h2><ul class='nt'><li>보조금은 교부 목적 외 다른 용도로 사용할 수 없어요.</li><li>사업내용이나 경비 배분을 바꾸려면 원칙적으로 사전 승인이 필요해요.</li><li>전용 계좌·전용카드를 쓰고 지출결의서와 증빙서류를 갖춰야 해요.</li><li>사업 완료 후 실적보고서와 정산서를 제출하고 집행잔액과 이자를 반납해요.</li><li>보조금으로 취득한 중요재산은 승인 없이 처분·양도·담보 제공을 할 수 없어요.</li></ul><p class='small'>제공된 2026년 인건비지원 교부결정서의 공통 조건을 요약한 내용이에요. 원문과 해당 연도 교부조건을 함께 확인하세요.</p></div>
@@ -272,6 +278,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 <div class='card'><h2>🧭 회계 기본 원칙</h2><ul class='nt'><li>보조금 지출은 보조금 결제 전용카드나 전용계좌로 해요. (재무회계규칙 제29조①)</li><li>상용·소액 경비는 현금으로 쓸 수 있지만 보관 현금은 100만원 이하예요. (제29조②)</li><li>예산은 세출예산이 정한 목적 외에 쓸 수 없어요. (제15조)</li><li>관·항·목 간 전용은 절차가 필요하고, 결산 때 과목 전용조서를 붙여요. (제16조)</li><li>후원금은 후원자가 지정한 용도 외에 쓸 수 없고, 수입·지출은 후원금전용계좌로 해요. (제41조의4·제41조의7)</li><li>1회계연도의 출납은 회계연도 말까지 끝내야 해요. (제5조)</li><li>현금출납부·총계정원장·재산대장·비품관리대장을 갖춰요. (제24조)</li><li>물품은 연 1회 재물조사를 해요. (제40조의2)</li></ul></div>
 </section>
 <section id='adm' hidden>
+<button type="button" class="navback">← 뒤로</button>
 <div class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><p class="hi">🛠️ 관리자</p><h1>입력 한눈에</h1></div>
 <div class='card'><div class='chips' id='adp'><button class='chip sel' data-p='0'>전체</button><button class='chip' data-p='7'>최근 7일</button><button class='chip' data-p='30'>최근 30일</button></div>
 <input id='adq' type='search' placeholder='입력·사업명·분류 검색' style='margin-top:10px'><div class='chips' id='adfl' style='margin-top:10px'><button class='chip sel' data-f=''>전체</button><button class='chip' data-f='x'>🔴</button><button class='chip' data-f='c'>🟡</button><button class='chip' data-f='u'>⚪</button><button class='chip' data-f='o'>🟢</button></div>
@@ -393,7 +400,7 @@ function show(rule,alts,fund,amt){
  const sm=`[보조금 사용 사전 확인]\n- 지출 내용: ${rule.n}${amt?" ("+amt.toLocaleString("ko-KR")+"원)":""}\n- 재원: ${P0?P0[0]+" ▸ "+P0[1]:GF?"아동급식비(구 지원)":fund==="e"?"후원금·전입금":"국비 기준"}\n- 판정: ${pj}\n- ${v==="c"?"조건":"사유"}: ${fw(txt)}\n- 회계과목: ${rule.a}\n- 준비서류: ${rule.d.concat(COMDOC).join(", ")}\n- 근거: ${srcLine(rule).replace("지원 사업안내","2026 지역아동센터 지원 사업안내")}`;
  h+=`<button class="sdet" id="cp" style="margin:4px 0 16px">📋 결재용 복사</button>`;
  $("out").innerHTML=h;$("cp").onclick=()=>cpy(sm,$("cp"));
- $("out").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const r=RULES.find(x=>x.n===b.dataset.n);show(r,alts.concat(rule).filter(x=>x!==r),fund,amt);window.scrollTo(0,0)});
+ $("out").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const r=RULES.find(x=>x.n===b.dataset.n),al=alts.concat(rule).filter(x=>x!==r);pushView(()=>{show(r,al,fund,amt);openRes()})});
 }
 function none(t){const fq=LAST.fund,pq=(fq&&fq!=="a"&&fq!=="e"&&PR[fq])?PR[fq][0]+" ▸ "+PR[fq][1]:"(해당 사업명)";const qq=`[보조금 집행 문의]\n- 보조사업: ${pq}\n- 지출 내용: ${t}${LAST.amt?" ("+LAST.amt.toLocaleString("ko-KR")+"원)":""}\n- 문의: 위 지출을 해당 보조금으로 집행할 수 있는지, 필요한 증빙은 무엇인지 확인 부탁드립니다.\n- 참고: 2026 사업안내와 재무회계규칙에서 직접 규정을 찾지 못했습니다.`;setTimeout(()=>{const b=$("cq");if(b)b.onclick=()=>cpy(qq,b)},0);
  $("out").innerHTML=`<div class="ban uk"><span class="tlb" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></span><b>⚪ 지침에서 확인되지 않음</b><p>“${esc(t)}”에 해당하는 규정을 이번 자료에서 찾지 못했습니다. 가능하다고 단정할 수 없으니 관할 시·군·구 담당자에게 먼저 문의하세요.</p></div><div class="chips"><button class="chip" id="cq">📋 담당자 문의 문구 복사</button></div><div class="card"><h2>확인할 때 기본 원칙</h2><ul><li>아동 보호·교육·문화 등 시설 운영에 직접 필요한 비용인가요?</li><li>세출예산에 편성된 관·항·목인가요?</li><li>자산 취득 성격(오래 쓰는 비품)은 아닌가요?</li><li>증빙(지출결의서, 영수증, 전용카드 내역)을 갖출 수 있나요?</li></ul></div><div class="card"><h2>공통 근거</h2>${COMMON.map(c=>`<div class="cite"><b>${esc(c[0])}</b>${esc(c[1])}</div>`).join("")}</div>`;
@@ -446,8 +453,8 @@ function pcalc(){
  $('pout').innerHTML=WN.map(x=>`<p class='pwarn'>${esc(x)}</p>`).join('')+`<div class='ptile big'><small>월 실수령액</small><b>${K(net)}</b><span>${h}호봉${h===18?' 이상':''} · 세전 ${K(b.pay)}</span></div>`+(tl.length?`<div class='ptiles'>${tl.join('')}</div>`:'')+`<details class='card'><summary>월급 내역</summary>${tb(R1)}<p class='small'>소득세는 근로소득공제·인적공제(본인+부양가족 1인당 150만원)·4대보험료 공제·근로소득세액공제·표준세액공제(13만원)를 반영해 연 소득(월 기본급×13, 명절휴가비 포함)으로 환산한 추정치예요. 간이세액표의 실제 원천징수액이나 연말정산 결과와 다를 수 있어요.</p>${tb([['재직일수(입사일~기준월 말일)',jd?days.toLocaleString('ko-KR')+'일':'입사일 미입력'],['지금 퇴직하면 퇴직금(추정)',rep?'지급 불가(대표자 겸 시설장)':!jd?'입사일을 넣어 주세요':days<365?'계속근로 1년 미만은 지급 제외':K(sev)],['월 퇴직적립금(사업주 부담)',K(rep?0:b.pay/12)]])}<p class='small'>퇴직금 = 1일 평균임금×30일×(재직일수/365)를 월 기본급과 명절휴가비 월평균으로 근사했어요. 퇴직소득세는 반영하지 않았고, 주 15시간 미만 근로자·동거 친족만 쓰는 시설 종사자도 제외돼요(지침 p.6).</p></details><details class='card'><summary>기관 부담 (센터장용)</summary>${tb(R2)}<ul class='nt'>${NL.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div class='cite'><b>광주 호봉제 운영지침(안) p.2~6, 붙임1 p.9 · 사업안내 p.115</b>기본급은 호봉기준표, 총 급여액은 기본급에 4대보험 기관부담금과 퇴직적립금을 더한 금액이에요. 기본급 추가분은 총 급여액에서 국비 인건비 지원기준액을 뺀 금액을 시·구비로 지원합니다.</div><p class='small'>적용 요율(2026): 국민연금 9.5% · 건강보험 7.19% · 장기요양 건강보험료의 13.14% · 고용보험 실업급여 1.8%(노사 각 0.9%) + 고용안정·직능개발 0.25%(사업주, 150인 미만) · 산재보험 업종별. 보험료 절사와 국민연금 상·하한은 반영하지 않은 추정치이며, 사회보험료는 과세 발생 금액만 지원해요(p.5).</p></details>`};
 
 function tab(n){[1,2,3,4,5].forEach(k=>$('t'+k).classList.toggle('on',n===k));$('home').hidden=n!==1;$('pay').hidden=n!==2;$('set').hidden=n!==3;$('kb').hidden=n!==4;$('adm').hidden=n!==5;$('res').hidden=true;if(n===5)admInit();window.scrollTo(0,0)}
-$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);$('t5').onclick=()=>tab(5);
-let LAST={},PIC=null,SAM=null,ORIG=1,SF=[],SR=[];
+[1,2,3,5].forEach(n=>$('t'+n).onclick=()=>goTab(n));
+let LAST={},PIC=null,SAM=null,ORIG=1,SF=[],SR=[],NAV=[];
 function insur(b,age,j,n65,rep){const san=(Number($('san').value)||0)/100;
  if(age===null){const e=b*0.1955;return{sum:e,rows:[['4대보험·퇴직적립금(생년월일 미입력: 사업안내 기준 기본급의 19.55%)',K(e)]],nl:['생년월일을 넣으면 4대보험을 항목별로 계산해요.']}}
  const pen=(age>=18&&age<60)?b*0.0475:0,hi=b*0.03595,lt=b*0.0719*0.1314/2,ei=rep?0:b*0.0025+(n65?0:b*0.009),ac=rep?0:b*san,sv=rep?0:b/12;
@@ -554,12 +561,12 @@ function gapply(rows,f,mo){const ok=rows.filter(r=>r.v!=='x').reduce((s,r)=>s+r.
 let KF='';
 function drawKb(){const q=$('kq').value.replace(/\s/g,'');const L=RULES.map((r,i)=>({r,i,v:vq(r,'a',0)})).filter(o=>(!KF||o.v===KF)&&(!q||(o.r.n+o.r.k.join('')).replace(/[\s=]/g,'').includes(q)));
  $('kbl').innerHTML=L.length?L.map(o=>'<button class="case" data-i="'+o.i+'"><span class="cv '+VC[o.v]+'">'+VI[o.v]+'</span><span><b>'+esc(o.r.n)+'</b><br><span class="small">'+esc(o.r.why.split('. ')[0].replace(/\.$/,''))+'.</span></span></button>').join(''):'<p class="small">찾는 사례가 없어요. 보조금 체크 탭에서 직접 입력해 보세요.</p>';
- $('kbl').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const r=RULES[b.dataset.i];LAST={t:r.n,amt:0,fund:'a'};ORIG=4;track({k:'k',r:r.n});show(r,[],'a',0);$('kb').hidden=true;$('res').hidden=false;window.scrollTo(0,0)});
+ $('kbl').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const r=RULES[b.dataset.i];LAST={t:r.n,amt:0,fund:'a'};ORIG=4;track({k:'k',r:r.n});pushView(()=>{show(r,[],'a',0);openRes()});window.scrollTo(0,0)});
  $('kf').querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('sel',b.dataset.k===KF))}
 $('kf').innerHTML=[['','전체'],['x','🔴 불가'],['c','🟡 조건'],['o','🟢 가능']].map(a=>'<button class="chip" data-k="'+a[0]+'">'+a[1]+'</button>').join('');
 $('kf').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{KF=b.dataset.k;drawKb()});
 $('kq').oninput=drawKb;drawKb();
-$('t4').onclick=()=>tab(4);
+$('t4').onclick=()=>goTab(4);
 
 let DB=null,USR=null,UID=null,LGW=false,ME=[],LQ=Promise.resolve(),AD=[],ADS=false,ADF='',ADP=0;
 const lgv=()=>{try{return localStorage.getItem('lg')}catch(e){return null}};
@@ -602,7 +609,7 @@ const GRP=[['국비가 섞인 운영비 사업',i=>PR[i][2]['균']&&PR[i][3]==='
 let DET=false,SUMR=null;
 const advOpen=()=>!$('adv').hidden;
 $('advt').onclick=()=>{const o=!advOpen();$('adv').hidden=!o;$('advt').setAttribute('aria-expanded',o);$('advt').textContent=o?'분류로 찾기 ▴':'분류로 찾기 ▾'};
-function openRes(){$("home").hidden=true;$("res").hidden=false;window.scrollTo(0,0)}
+function openRes(){["home","pay","set","kb","adm"].forEach(i=>$(i).hidden=true);$("res").hidden=false;window.scrollTo(0,0);updBack()}
 function summary(r,t,amt){SUMR=[r,t,amt];DET=false;
  const rows=GRP.map(([nm,f])=>{const ix=PR.map((p,i)=>i).filter(f);const names=[...new Set(ix.map(i=>PR[i][1]))];const v=vq(r,ix[0],amt),t=v==='c'?r.f[fkOf(ix[0])][1]:'';return{nm,sub:t||names.slice(0,3).join(' · ')+(names.length>3?' 등':''),v:v==='c'&&ck(t)==='ask'?'a':v,k:ix[0]}});
  if(r.g)rows.push({nm:'아동급식비',sub:'구에서 주는 급식비 통장',v:'o',k:'g'});{const v=vq(r,'e',amt),t=v==='c'?r.f.e[1]:'';rows.push({nm:'후원금·전입금',sub:t||'예산에 편성된 경우',v:v==='c'&&ck(t)==='ask'?'a':v,k:'e'})}
@@ -612,16 +619,16 @@ function summary(r,t,amt){SUMR=[r,t,amt];DET=false;
  h+=rows.map((o,n)=>'<button class="srow '+(o.v==='a'?'chk ask':V[o.v][2])+'" data-n="'+n+'">'+tl(o.v)+'<div><b>'+esc(o.nm)+'</b><span>'+esc(o.sub)+'</span></div><em>'+SL[o.v]+'</em></button>').join('');
  h+='<button class="sdet" id="sdet">근거·서류 자세히 보기</button>';
  $('out').innerHTML=h;
- $('out').querySelectorAll('.srow').forEach(b=>b.onclick=()=>{DET=true;show(r,[],rows[b.dataset.n].k,amt);window.scrollTo(0,0)});
- $('sdet').onclick=()=>{DET=true;show(r,[],'a',amt);window.scrollTo(0,0)};
+ $('out').querySelectorAll('.srow').forEach(b=>b.onclick=()=>{const k=rows[b.dataset.n].k;pushView(()=>{DET=true;show(r,[],k,amt);openRes()})});
+ $('sdet').onclick=()=>pushView(()=>{DET=true;show(r,[],'a',amt);openRes()});
  if($('samt'))$('samt').onchange=()=>summary(r,t,Number($('samt').value)||0)}
-function runRule(r,t,fd,amt){$('cands').hidden=true;LAST={t,amt,fund:fd||'a'};ORIG=1;trk(r,t,amt,fd||'a');if(fd){DET=false;SUMR=null;show(r,[],fd,amt)}else summary(r,t,amt);openRes()}
+function runRule(r,t,fd,amt){$('cands').hidden=true;LAST={t,amt,fund:fd||'a'};ORIG=1;trk(r,t,amt,fd||'a');pushView(()=>{if(fd){DET=false;SUMR=null;show(r,[],fd,amt)}else summary(r,t,amt);openRes()})}
 function goSearch(){
  const adv=advOpen(),pr=adv?rByN(is.value):null,w=qs.value.trim(),fd=adv?$("fund").value:'',amt=adv?(Number($("amt").value)||0):0;
  if(pr)return runRule(pr,w||pr.n,fd,amt);
  if(!w){qs.focus();return}
  const nq=norm(w),L=find(w).map(r=>r.n);if(!L.length)RULES.forEach(r=>{if(norm(r.n).includes(nq))L.push(r.n)});
- if(!L.length){$('cands').hidden=true;LAST={t:w,amt,fund:fd||'a'};ORIG=1;trk(null,w,amt,fd||'a');SUMR=null;none(w);openRes();return}
+ if(!L.length){$('cands').hidden=true;LAST={t:w,amt,fund:fd||'a'};ORIG=1;trk(null,w,amt,fd||'a');pushView(()=>{SUMR=null;none(w);openRes()});return}
  if(L.length===1)return runRule(rByN(L[0]),w,fd,amt);
  const c=$('cands');c.innerHTML='<p>어느 쪽인가요?</p>'+L.slice(0,4).map(n=>'<button class="cbtn" data-c="'+esc(n)+'"><b>'+esc(n)+'</b><span>'+esc((RCAT[n]||'').replace(/^\S+\s/,''))+'</span></button>').join('');c.hidden=false;
  c.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>runRule(rByN(b.dataset.c),w,fd,amt));
@@ -629,7 +636,27 @@ function goSearch(){
 $("go").onclick=goSearch;
 qs.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();qs.blur();goSearch()}});
 qs.addEventListener('input',()=>{$('cands').hidden=true});
-$("back").onclick=()=>{if(DET&&SUMR){summary(...SUMR);window.scrollTo(0,0)}else tab(ORIG)};
+$("back").onclick=()=>{if(NAV.length>1)history.back();else tab(ORIG)};
+document.querySelectorAll('.navback').forEach(b=>b.onclick=()=>{if(NAV.length>1)history.back()});
+/* ===== 화면 기록 · 쓸어서 뒤로 ===== */
+function updBack(){document.body.classList.toggle('cb',NAV.length>1)}
+function pushView(fn){fn();NAV.push(fn);try{history.pushState({bz:NAV.length},'')}catch(e){}updBack()}
+function goTab(n){const onNow=$('res').hidden&&!$(['','home','pay','set','kb','adm'][n]).hidden;if(onNow){tab(n);return}pushView(()=>tab(n))}
+addEventListener('popstate',()=>{if(NAV.length>1){NAV.pop();NAV[NAV.length-1]()}updBack()});
+NAV.push(()=>tab(1));try{history.replaceState({bz:1},'')}catch(e){}
+(()=>{let sx=0,sy=0,on=false,dx=0,els=[];const W=()=>innerWidth;
+ const vis=()=>['home','res','pay','set','kb','adm'].map(i=>$(i)).filter(x=>x&&!x.hidden);
+ const skip=t=>t.closest('input,select,textarea,table,[style*="overflow-x"],.seg,.chips');
+ addEventListener('touchstart',e=>{if(e.touches.length!==1||NAV.length<2||skip(e.target)){on=false;return}const t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;
+  on=!(sx<24&&!navigator.standalone)},{passive:true});
+ addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0],x=t.clientX-sx,y=t.clientY-sy;
+  if(!els.length){if(Math.abs(y)>12&&Math.abs(y)>Math.abs(x)){on=false;return}if(x<12)return;els=vis();if(!els.length){on=false;return}els.forEach(el=>{el.style.transition='none'})}
+  dx=Math.max(0,x);els.forEach(el=>{el.style.transform='translateX('+dx+'px)';el.style.opacity=String(1-dx/W()*.5)})},{passive:true});
+ const end=()=>{if(!els.length){on=false;return}const go=dx>W()*.28,list=els;els=[];on=false;
+  list.forEach(el=>{el.style.transition='transform .22s ease, opacity .22s ease';el.style.transform=go?'translateX('+W()+'px)':'';el.style.opacity=go?'0':''});
+  setTimeout(()=>{list.forEach(el=>{el.style.transition='';el.style.transform='';el.style.opacity=''});if(go)history.back()},go?200:230)};
+ addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',end,{passive:true});
+})();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body>
